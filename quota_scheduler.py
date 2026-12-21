@@ -213,7 +213,7 @@ class QuotaScheduler:
                     if dt.tzinfo is None:
                         dt = dt.replace(tzinfo=timezone.utc)
                     return max(0.0, dt.timestamp() - now)
-                except (ValueError, TypeError, OverflowError):
+                except (ValueError, TypeError):
                     pass
         resets_at = (metadata or {}).get("resets_at")
         if resets_at:
