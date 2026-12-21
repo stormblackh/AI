@@ -146,15 +146,21 @@ def test_auto_continue_cannot_restart_request_deadline(monkeypatch):
     assert key.in_flight == 0
 
 
-def test_stalled_sse_emits_error_and_releases_key(monkeypatch):
+def test_stalled_sse_rotates_and_returns_error_when_no_fallback(monkeypatch):
+    """v12: stream yang macet sebelum token pertama TIDAK dikommit ke klien.
+
+    Router memutar ke kandidat berikutnya; bila tidak ada kandidat lagi,
+    klien menerima error JSON yang bersih (503) — bukan stream 200 yang
+    menggantung sampai deadline (perilaku lama yang membuat Kilo stuck)."""
     key = router.Key(1, "test", "nvidia", "unused")
     _patch_route(monkeypatch, key, [("nvidia", "test/model")])
-    monkeypatch.setattr(router, "REQUEST_DEADLINE_S", 0.02, raising=False)
+    monkeypatch.setattr(router, "REQUEST_DEADLINE_S", 2.0, raising=False)
     monkeypatch.setattr(router, "ATTEMPT_TIMEOUT_S", 0.2, raising=False)
+    monkeypatch.setattr(router, "STREAM_PROBE_TIMEOUT_S", 0.1)
 
     class StalledStream(httpx.AsyncByteStream):
         async def __aiter__(self):
-            await asyncio.sleep(0.2)
+            await asyncio.sleep(0.5)
             yield b"data: [DONE]\n\n"
 
     upstream = httpx.Response(
@@ -168,23 +174,16 @@ def test_stalled_sse_emits_error_and_releases_key(monkeypatch):
 
     monkeypatch.setattr(router, "_send_attempt", streaming_attempt)
 
-    async def consume():
-        response = await router.chat_completions(
-            _request(),
-            prepared_body={
-                "model": "N_ai",
-                "stream": True,
-                "messages": [{"role": "user", "content": "hello"}],
-            },
-        )
-        chunks = [chunk async for chunk in response.body_iterator]
-        return response, b"".join(chunks)
+    response = asyncio.run(router.chat_completions(
+        _request(),
+        prepared_body={
+            "model": "N_ai",
+            "stream": True,
+            "messages": [{"role": "user", "content": "hello"}],
+        },
+    ))
 
-    response, body = asyncio.run(consume())
-
-    assert response.status_code == 200
-    assert b'"code": 504' in body or b'"code":504' in body
-    assert b"data: [DONE]" in body
+    assert response.status_code == 503
     assert key.in_flight == 0
     assert upstream.is_closed
 
@@ -240,8 +239,12 @@ def test_unknown_model_still_returns_fast_404(monkeypatch):
 
 
 def test_degraded_tool_model_rotates_without_dropping_tool_definitions(monkeypatch):
-    first_model = "nvidia/nemotron-3-ultra-550b-a55b"
-    fallback_model = "poolside/laguna-xs-2.1"
+    """v12: DEGRADED → rotasi ke kandidat berikutnya dengan tools UTUH.
+
+    Model pertama sengaja model pin tool (laguna) supaya urutan kandidat
+    tidak diubah _reorder_targets — yang diuji adalah rotasi DEGRADED."""
+    first_model = "poolside/laguna-xs-2.1"
+    fallback_model = "moonshotai/kimi-k3.1-pro"
     key = router.Key(1, "test", "nvidia", "unused")
     tool = {
         "type": "function",
