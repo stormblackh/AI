@@ -1,0 +1,35 @@
+name: vector_mcp
+version: "1.0.0"
+description: "Vector database operations with multi-engine support (MongoDB, Redis, Qdrant)"
+capabilities:
+  - vector_upsert
+  - vector_search
+  - vector_delete
+  - vector_collection
+  - mongodb
+  - redis
+  - qdrant
+transport: stdio
+command:
+  - python
+  - vector_mcp.py
+env:
+  VECTOR_ENGINE: "qdrant"
+  MONGODB_URI: ""
+  MONGODB_DATABASE: "vector_db"
+  REDIS_URL: ""
+  REDIS_INDEX_PREFIX: "vec_idx"
+  QDRANT_URL: ""
+  QDRANT_API_KEY: ""
+  QDRANT_COLLECTION_PREFIX: "vec_"
+health_check: "/health"
+rate_limit:
+  requests: 100
+  window: 60
+metadata:
+  host: "127.0.0.1"
+  port: 8011
+  engines:
+    - mongodb
+    - redis
+    - qdrant

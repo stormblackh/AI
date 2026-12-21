@@ -1,0 +1,2 @@
+{"id": "mem-5a6872064b26", "ts": 1797651773.2923589, "category": "test", "key": "tool_verification", "content": "All core tools verified working: shell, file ops, glob, grep, plan", "tags": ["verification", "tools"]}
+{"id": "mem-7c85313ad155", "ts": 1797654623.795125, "category": "tool_test", "key": "2026-12-19", "content": "Semua tool utama berfungsi kecuali swarm_vision (cooldown). Playwright belum terpasang untuk visual penuh.", "tags": ["test", "tools", "status"]}

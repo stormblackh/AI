@@ -1,0 +1,134 @@
+LAPORAN ROUTER N-AI — 2026-12-20 14:39:06
+Router: http://127.0.0.1:8100 | audit per model: timeout 15s
+Model NVIDIA ditemukan: 33
+
+--- WORKS (hidup & menjawab, urut tercepat) ---
+WORKS|poolside/laguna-xs-2.1|1.325031
+
+--- HANG (timeout — sumber stuck thinking) ---
+HANG|fastino/gliner2-pii|-
+HANG|minimaxai/minimax-m3.1-flash|-
+HANG|moonshotai/kimi-k3.1-pro|-
+HANG|nvidia/nemotron-3.5-bolt-e4b|-
+HANG|nvidia/riva-translate-4b-instruct-v2|-
+HANG|stepfun-ai/step-5-preview|-
+HANG|thinkingmachines/inkling-2-mini|-
+HANG|thinkingmachines/inkling-2-small|-
+HANG|z-ai/glm-5.3-flash|-
+
+--- ERROR / EMPTY (mati atau bukan model chat) ---
+EMPTY200|nvidia/nemotron-3.5-lightning-30b-a3b|0.793372
+EMPTY200|nvidia/nemotron-3.5-super-vl-120b-a12b|0.998714
+EMPTY200|nvidia/nemotron-3-nano-omni-30b-a3b-reasoning|0.736700
+EMPTY200|qwen/qwen4-35b-a3b|8.135552
+ERR400|nvidia/ai-synthetic-video-detector|0.315094
+ERR400|nvidia/ising-calibration-1.5-31b|0.303343
+ERR400|nvidia/nemotron-3-ultra-550b-a55b|0.359464
+ERR404|bigcode/starcoder2-15b|0.270387
+ERR404|google/gemma-3-12b-it|0.471642
+ERR404|google/gemma-3-4b-it|0.471153
+ERR404|nvidia/cosmos-reason2-8b|0.323659
+ERR404|nvidia/embed-qa-4|0.289388
+ERR404|nvidia/llama-3.1-nemoguard-8b-topic-control|0.327479
+ERR404|nvidia/llama-3.1-nemotron-safety-guard-8b-v3|0.327542
+ERR404|nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1|0.327517
+ERR404|nvidia/llama-3.2-nv-embedqa-1b-v1|0.327505
+ERR404|nvidia/nemotron-3.5-decision-8b|0.359571
+ERR404|nvidia/nemotron-3.5-embed-1b|0.359397
+ERR404|nvidia/nemotron-3.5-embed-8b|0.359653
+ERR404|nvidia/nvclip|0.375214
+ERR404|nvidia/nv-embedqa-mistral-7b-v2|0.376110
+ERR404|perplexity-ai/pplx-decider-v1.3|0.289603
+ERR404|snowflake/arctic-embed-l|0.286974
+poolside/laguna-xs-2.1 : TOOLS_OK (menjawab dengan tool_call)
+--- body poolside/laguna-xs-2.1 ---
+{"id":"chatcmpl-a5249b98-be42-4127-9a57-5da7b8288954","choices":[{"index":0,"message":{"content":"I'll call the ping tool for you now.","refusal":null,"tool_calls":[{"id":"call-a16a6418-b5d8-483f-a4ea-9dfb17697bbd","type":"function","function":{"name":"ping","arguments":"{}"}}],"role":"assistant"},"finish_reason":"tool_calls","logprobs":null}],"created":1797752439,"model":"poolside/laguna-xs-2.1","object":"chat.completion","usage":{"prompt_tokens":118,"completion_tokens":14,"total_tokens":132,"prompt_tokens_details":{"cached_tokens":64},"completion_tokens_de
+Router + poolside/laguna-xs-2.1 -> HTTP 200 dalam 1s
+{"id":"chatcmpl-f5026bfd-ada5-487b-8108-ceec15641e93","choices":[{"index":0,"message":{"content":"pong","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1797752442,"model":"poolside/laguna-xs-2.1","object":"chat.completion","usage":{"prompt_tokens":49,"completion
+79:READ_TO = float(_env("SWARM_TIMEOUT", "300"))
+82:MAX_ATTEMPTS = max(1, int(_env("SWARM_MAX_ATTEMPTS", "8")))
+83:MODEL_ATTEMPT_BUDGET = max(1, int(_env("SWARM_MODEL_ATTEMPT_BUDGET", "2")))
+100:TIMEOUT_CFG = httpx.Timeout(connect=15.0, read=min(READ_TO, 240.0), write=30.0, pool=10.0)
+200:REQUEST_METRICS = {"client_requests": 0, "client_success": 0, "upstream_attempts": 0,
+362:        _client = httpx.AsyncClient(timeout=TIMEOUT_CFG, follow_redirects=True)
+375:                                        headers={"Authorization": f"Bearer {key.key}"}, timeout=20.0)
+404:                                    headers={"Authorization": f"Bearer {key.key}"}, timeout=20.0)
+492:    retry_after = 0.0
+497:            return None, None, retry_after, reasons
+501:        retry_after = max(retry_after, decision.retry_after_s)
+567:async def _send_attempt(key: Key, model: str, body: dict, stream: bool):
+841:    for attempt in range(2):
+845:        if attempt == 0 and 0 < wait <= max_wait_s:
+952:                status, cont_payload, _extra, resp_headers = await _send_attempt(key, model, cont_body, False)
+1063:                status, cont_payload, _extra, resp_headers = await _send_attempt(key, model, cont_body, False)
+1138:    attempts_log: List[dict] = []
+1142:    n_attempt = 0
+1150:            attempts_log.append({"provider": provider, "model": model, "action": "model_cooldown"})
+1152:        model_attempts = 0
+1153:        while n_attempt < MAX_ATTEMPTS and model_attempts < MODEL_ATTEMPT_BUDGET:
+1156:                attempts_log.append({"provider": provider, "model": model, "stage": "no_available_key",
+1161:            n_attempt += 1
+1162:            model_attempts += 1
+1163:            REQUEST_METRICS["upstream_attempts"] += 1
+1168:                status, payload, extra, response_headers = await _send_attempt(key, model, body, stream)
+1182:                attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+1185:                if model_attempts >= MODEL_ATTEMPT_BUDGET:
+1237:                    attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+1259:                attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+1269:                attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+1279:                attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+1281:                if model_attempts >= MODEL_ATTEMPT_BUDGET:
+1290:                attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+1308:                attempts_log.append({"key": key.idx, "provider": provider,
+1322:            attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+1334:                headers["Retry-After"] = str(max(1, int(observed_delay + 0.999)))
+1339:    reason = "attempt_limit" if n_attempt >= MAX_ATTEMPTS else "all_keys_busy_or_cooldown"
+1343:        retry_after = max(0.001, min(delay for delay, _source in quota_denials))
+1344:        if not quota_retried and retry_after <= QUOTA_MAX_WAIT_S:
+
+--- env knob yang dibaca router ---
+NV_UPSTREAM
+ROUTER_KEY
+SWARM_AUTO_CONTINUE
+SWARM_AUTO_CONTINUE_MAX_TOKENS
+SWARM_AUTO_CONTINUE_ROUNDS
+SWARM_AUTO_CONTINUE_WAIT
+SWARM_COOLDOWN
+SWARM_DIR
+SWARM_KEY_CAP
+SWARM_MAX_ATTEMPTS
+SWARM_MAX_TOKENS_DEFAULT
+SWARM_MODEL_ATTEMPT_BUDGET
+SWARM_MODEL_INVALID_COOLDOWN
+SWARM_MODEL_LIMITS_FILE
+SWARM_MODEL_TRANSIENT_COOLDOWN
+SWARM_N_AI_ALIASES
+SWARM_NV_DAILY
+SWARM_NV_KEY_
+SWARM_NV_QUOTA_SCOPE
+SWARM_NV_RPM
+SWARM_NV_UPSTREAM
+SWARM_OR_ALLOW_FREE
+SWARM_OR_FREE_DAILY
+SWARM_OR_FREE_RPM
+SWARM_OR_KEY
+SWARM_OR_UPSTREAM
+SWARM_PORT
+SWARM_QUOTA_ENABLED
+SWARM_QUOTA_MAX_WAIT
+SWARM_REFRESH
+SWARM_ROUTER_KEY
+SWARM_TIMEOUT
+MODEL TERCEPAT YANG HIDUP: poolside/laguna-xs-2.1
+
+>>> UNBLOCK CEPAT (tanpa nunggu patch): pakai model 'poolside/laguna-xs-2.1' langsung di Kilo.
+    Tambah di config.json Kilo, dalam provider.swarm.models :
+    "N_ai_fast": {
+        "name": "FAST (poolside/laguna-xs-2.1)",
+        "tool_call": true, "attachment": true,
+        "limit": { "context": 131072, "output": 8192 }
+    }
+    lalu ganti "model": "swarm/N_ai"  ->  "swarm/N_ai_fast"  dan Reload Window.
+
+Laporan lengkap tersimpan: LAPORAN_ROUTER.txt — kirim isinya ke aku untuk patch router
+(global deadline 180s + per-attempt 30s + max attempt + buang model non-chat dari rantai).

@@ -1,0 +1,414 @@
+
+10 Teknik Kunci Paling Ampuh (Core Force-Multipliers)
+
+Sebelum masuk ke 20 aspek lengkap, 10 teknik arsitektural di bawah ini adalah fondasi paling krusial yang mengubah 5 API gratis biasa menjadi sistem sekelas super-agent:
+• 1. Hierarchical Supervisor-Worker Routing: Memisahkan otak perencana (Ultra 550B) dari 4 pekerja cepat agar kuota RPM tidak habis oleh perdebatan antar-model.
+• 2. Dynamic Tool Schema Filtering (RAG-for-Tools): Menyaring ribuan tool lewat pencarian vektor sehingga hanya 5–8 alat paling relevan yang dikirim ke prompt tiap langkah.
+• 3. Token-Bucket Rate-Limit Shaping & Multi-Key Rotation: Mengatur antrean permintaan otomatis di bawah batas 40 RPM per kunci API agar agen bisa bekerja 24 jam tanpa terkena blokir HTTP 429.
+• 4. Silent Auto-Continuation Token Stitching: Mendeteksi respons yang terpotong batas max tokens lalu menyambungnya diam-diam hingga menghasilkan draf/kode 128.000+ token utuh.
+• 5. Parallel Map-Reduce Context Chunking: Memecah dokumen atau repositori 1 juta token menjadi 4–5 bagian untuk dianalisis serentak oleh beberapa endpoint NIM sekaligus.
+• 6. Externalized State-Machine & Git Micro-Commit: Menyimpan progres kerja ke state.json dan melakukan commit Git otomatis tiap langkah agar eksperimen bisa mundur (rollback) kapan saja.
+• 7. OS Accessibility Tree + Set-of-Mark (SoM) Hybrid: Mengendalikan aplikasi desktop lewat pembacaan elemen UI sistem operasi dan penandaan kotak bernomor lokal tanpa latensi screenshot lambat.
+• 8. Code-First Parametric CAD & 6-View Orthographic Render: Membuat desain 3D/PCB lewat skrip Python lalu memotretnya otomatis dari 6 sudut pandang untuk diaudit oleh model Vision.
+• 9. Formal Verification & Deterministic Error Reflection: Memaksa setiap kode, rumus, atau sirkuit melewati pengujian nyata (compiler, Z3 solver, DRC) sebelum jawaban diserahkan ke pengguna.
+• 10. Autonomous Skill Crystallization: Mengubah setiap alur kerja rumit yang berhasil dipecahkan agen menjadi file skill Markdown baru agar tugas serupa di masa depan selesai dalam satu langkah.
+
+1. Multi-Agent Orchestration & Tool Ecosystem (15 Teknik)
+
+• Kemampuan Target & Upgrade: Orkestrasi swarm lintas-model tanpa vendor lock-in, pemuatan ribuan alat tanpa memenuhi memori konteks, serta pemulihan otomatis saat API gagal.
+• 15 Teknik Realisasi:
+	1. Hierarchical Supervisor-Worker Routing: Pembagian peran tegas antara satu arsitek perencana dan beberapa agen eksekutor spesialis.
+	2. Dynamic Tool Schema Filtering (RAG-for-Tools): Penyaringan vektor agar hanya 5–10 definisi tool relevan yang disuntikkan ke prompt.
+	3. Model Context Protocol (MCP) Multiplexing: Penyatuan puluhan server MCP lokal dan jarak jauh ke dalam satu gateway terpusat.
+	4. Constrained JSON Grammar Decoding: Pemaksaan struktur output JSON valid di level parser sebelum diteruskan ke eksekutor fungsi.
+	5. Sandboxed MicroVM / Container Execution: Isolasi eksekusi kode dan shell command memakai Docker, Podman, atau Firecracker.
+	6. Hybrid Lexical-Semantic File Indexing: Gabungan pencarian kata kunci (ripgrep/BM25) dan vector embeddings untuk navigasi repositori besar.
+	7. Declarative Skill Registry (Markdown-to-Tool): Pemuatan instruksi prosedur kerja (skills) secara dinamis ke system prompt sesuai konteks.
+	8. Deterministic Tool-Call Retry with Error Reflection: Penangkapan pesan error API otomatis untuk disuntikkan kembali sebagai bahan koreksi mandiri.
+	9. Parallel Fan-Out / Fan-In Tool Execution: Eksekusi serentak berbagai pemanggilan tool independen secara asinkron sebelum hasilnya digabung.
+	10. Idempotency Key & Side-Effect Guardrails: Proteksi pencegah eksekusi ganda pada perintah destruktif (hapus file, transaksi, atau kirim pesan).
+	11. Blackboard Shared-Memory Architecture: Ruang papan tulis memori terstruktur tempat seluruh sub-agen membaca dan menulis temuan secara asinkron.
+	12. Auction-Based Dynamic Task Bidding: Mekanisme lelang tugas internal di mana agen dengan kecocokan keahlian dan sisa kuota terbaik mengambil pekerjaan.
+	13. Sub-Agent Context Isolation & Summarized Handoff: Mengisolasi riwayat kerja detail di dalam sub-agen dan hanya mengembalikan kesimpulan padat ke induknya.
+	14. Dependency-DAG Execution Scheduler: Penyusunan grafik ketergantungan tugas (Directed Acyclic Graph) untuk mengeksekusi langkah paralel secara optimal.
+	15. Cross-Model Adversarial Debate Protocol: Mempertemukan dua model berbeda (misalnya DeepSeek vs Nemotron) untuk saling menguji argumen sebelum keputusan final.
+
+2. Adaptive Reasoning & Cognitive Depth: Low – Max+ (15 Teknik)
+
+• Kemampuan Target & Upgrade: Pengaturan kedalaman berpikir bertingkat (Low hingga Max+) ditambah verifikasi formal matematis/kode sebelum jawaban dirilis.
+• 15 Teknik Realisasi:
+	1. Complexity-Aware Semantic Router: Klasifikasi otomatis tingkat kesulitan prompt untuk memilih jalur model cepat atau berat.
+	2. Dynamic Token-Budget Allocation: Pengaturan anggaran token berpikir (max_thinking_tokens) bertingkat dari nol hingga puluhan ribu token.
+	3. Self-Consistency Majority Voting: Menjalankan beberapa jalur penalaran paralel pada level High/Max lalu memilih konsensus terbaik.
+	4. Tree-of-Thoughts (ToT) Branching Search: Eksplorasi bercabang beberapa alternatif solusi sekaligus dengan penilaian skor di tiap simpul.
+	5. Monte Carlo Tree Search (MCTS) Planning: Pencarian langkah optimal berbasis simulasi skor maju-mundur untuk pemecahan masalah algoritmik.
+	6. Iterative Critic-Refiner Loop: Siklus dua tahap di mana agen auditor mengkritik hasil agen pembuat sebelum jawaban dirilis.
+	7. Test-Time Compute Scaling: Penambahan siklus verifikasi mandiri secara dinamis ketika skor keyakinan model berada di bawah ambang batas.
+	8. Step-Back Prompting Abstraction: Pemaksaan model merumuskan prinsip dasar terlebih dahulu sebelum mengeksekusi detail teknis.
+	9. Formal Verification & Solver Gatekeeping: Validasi otomatis hasil logika menggunakan compiler, type-checker, atau solver matematis (Z3/SymPy).
+	10. Cascading Model Escalation: Memulai eksekusi dari model ringan (Flash) dan naik ke model raksasa (Ultra/Pro) hanya jika terjadi kegagalan.
+	11. Graph-of-Thoughts (GoT) Non-Linear Synthesis: Penggabungan dan penyilangan beberapa cabang pemikiran menjadi satu solusi hibrida baru.
+	12. Counterfactual Red-Teaming & Falsification: Memaksa agen mencari bukti yang menggugurkan hipotesisnya sendiri sebelum menyimpulkan.
+	13. Decomposed Least-to-Most Prompting: Pemecahan masalah rumit menjadi tangga sub-masalah dari yang paling sederhana hingga paling kompleks.
+	14. Analogical Case-Based Reasoning Retrieval: Penarikan pola penyelesaian masalah serupa dari riwayat keberhasilan masa lalu sebagai templat berpikir.
+	15. Uncertainty Calibration & Confidence Scoring: Penilaian tingkat kepastian di setiap klaim untuk memicu riset tambahan pada bagian yang meragukan.
+
+3. Persistent Autonomy & Long-Horizon Execution: 24+ Jam (15 Teknik)
+
+• Kemampuan Target & Upgrade: Kerja otonom jangka panjang (harian hingga mingguan) dengan memori persisten lokal, pemulihan crash otomatis, dan rollback Git instan.
+• 15 Teknik Realisasi:
+	1. Event-Driven Autonomous Daemon Loop: Arsitektur background worker berkesinambungan yang terus berputar hingga kriteria selesai terpenuhi.
+	2. Externalized State-Machine Checkpointing: Penyimpanan status tugas, variabel, dan progres ke state.json atau SQLite di setiap langkah.
+	3. Automated Git Micro-Commit Versioning: Pembuatan commit Git otomatis tiap sub-tugas berhasil untuk memudahkan rollback eksperimen.
+	4. Token-Bucket Rate-Limit Shaping: Pengaturan antrean dan jeda adaptif untuk mematuhi batas 40 RPM tanpa memicu blokir HTTP 429.
+	5. Multi-Key Round-Robin Load Balancing: Rotasi otomatis beberapa kunci API dan endpoint cadangan untuk menjaga kontinuitas aliran kerja.
+	6. Hierarchical Context Compaction: Peringkasan otomatis riwayat kerja lama menjadi ringkasan padat agar context window tidak penuh.
+	7. Episodic & Procedural Memory Retrieval: Penyimpanan pelajaran dari kegagalan ke database vektor agar agen tidak mengulangi kesalahan sama.
+	8. Watchdog Heartbeat & Deadlock Recovery: Pemantau proses yang otomatis me-restart agen jika terjadi hang, timeout, atau infinite loop.
+	9. Goal-Drift & Hypothesis Validation Checks: Audit berkala untuk memastikan agen tetap lurus pada tujuan awal dan membuang asumsi keliru.
+	10. Human-in-the-Loop Asynchronous Interrupts: Mekanisme jeda terjadwal atau notifikasi webhook saat agen butuh persetujuan keputusan kritis.
+	11. Adaptive Exponential Backoff with Jitter: Penjadwalan ulang permintaan API dengan jeda acak terukur saat server mengalami kepadatan puncak.
+	12. Curriculum-Based Subgoal Decomposition: Pembagian proyek maraton menjadi tonggak pencapaian (milestones) terukur dengan kriteria uji jelas.
+	13. Automated Resource & Disk Quota Garbage Collection: Pembersihan berkala file sementara, kontainer yatim, dan log lama agar penyimpanan tidak penuh.
+	14. Cross-Session Semantic Wake-Up Briefing: Pembuatan ringkasan orientasi otomatis saat daemon dilanjutkan setelah komputer dimatikan atau di-restart.
+	15. Experiment Matrix Tracking (MLflow/SQLite Style): Pencatatan sistematis setiap parameter percobaan dan metrik hasilnya agar agen tidak mengulang kombinasi gagal.
+
+4. Computer Use & Cross-Application Desktop Control (15 Teknik)
+
+• Kemampuan Target & Upgrade: Navigasi dan kendali lintas aplikasi desktop maupun web secara cepat melalui struktur UI OS langsung di layar virtual terisolasi.
+• 15 Teknik Realisasi:
+	1. OS Accessibility Tree Introspection (UIA / AT-SPI): Pembacaan langsung pohon elemen antarmuka OS tanpa perlu memproses gambar layar.
+	2. Set-of-Mark (SoM) Visual Grounding: Penandaan kotak bernomor otomatis di atas screenshot memakai detektor UI lokal (OmniParser).
+	3. Hybrid DOM + Vision Browser Control: Penggabungan akses struktur HTML (Playwright/CDP) dengan analisis visual untuk web dinamis.
+	4. Headless Virtual Display Isolation (Xvfb / Sandbox): Menjalankan seluruh sesi GUI agen di layar virtual terpisah dari layar utama pengguna.
+	5. Perceptual Hash Frame Deduplication: Pembandingan hash gambar layar untuk melewatkan pengiriman ke API jika layar belum berubah.
+	6. Action-Space Coordinate Normalization: Pemetaan skala koordinat relatif (0–1000) agar klik tetap presisi di berbagai resolusi monitor.
+	7. Macro-Action Batching: Menggabungkan beberapa aksi (klik, ketik, tekan Enter) dalam satu siklus respons untuk memangkas latensi.
+	8. Local OCR & Template Matching Fallback: Penggunaan OCR lokal cepat (PaddleOCR) untuk membaca teks layar tanpa memanggil server cloud.
+	9. Window-Focus & Process State Locking: Penguncian fokus jendela target sebelum mengirim input keyboard/mouse agar tidak salah sasaran.
+	10. Post-Action Visual Diff Verification: Pengecekan perubahan piksel pasca-klik untuk memastikan tombol benar-benar merespons perintah.
+	11. Clipboard & Drag-and-Drop IPC Tunneling: Pemindahan data teks/file besar antar-aplikasi desktop lewat clipboard sistem ketimbang simulasi ketikan lambat.
+	12. Keyboard-Shortcut-First Action Policy: Prioritas penggunaan pintasan keyboard (Ctrl+S, Ctrl+Shift+P, menu command palette) sebelum menggerakkan kursor.
+	13. Dynamic Modal & Dialog Blocker Dismissal: Deteksi dan penutupan otomatis pop-up, cookie banner, atau dialog pembaruan yang menghalangi layar.
+	14. UI Trajectory Recording & Replay Caching: Perekaman urutan klik yang berhasil pada aplikasi tertentu untuk diputar ulang tanpa memanggil LLM lagi.
+	15. Multi-Monitor & Virtual Workspace Awareness: Pengelolaan perpindahan antar-jendela aplikasi yang tersebar di beberapa ruang kerja virtual.
+
+5. Fast Mode & Extended Context Memory: 1M+ / 128k+ (15 Teknik)
+
+• Kemampuan Target & Upgrade: Pemrosesan konteks jutaan token secara paralel, output tak terbatas lewat penyambungan token, dan respons instan melalui cache lokal.
+• 15 Teknik Realisasi:
+	1. Parallel Map-Reduce Document Chunking: Pemecahan konteks raksasa menjadi beberapa bagian yang diproses serentak oleh banyak endpoint.
+	2. Silent Auto-Continuation Token Stitching: Penyambungan otomatis respons yang terpotong batas max tokens hingga mencapai 128k+ token.
+	3. Speculative Drafting with Local Small Models: Pembuatan draf awal instan memakai model lokal kecil lalu diverifikasi oleh model cloud besar.
+	4. Semantic & Exact-Match Proxy Caching: Penyimpanan cache lokal berbasis kemiripan makna untuk menjawab kueri berulang dalam milidetik.
+	5. AST-Based Codebase Skeleton Compression: Pemangkasan isi kode menjadi struktur fungsi dan tanda tangan tipe untuk menghemat ratusan ribu token.
+	6. Context-Aware Sliding Window with Anchor Tokens: Pemeliharaan bagian awal (system prompt) dan akhir percakapan sambil memadatkan bagian tengah.
+	7. Asynchronous Streaming Pipeline: Pemrosesan dan penampilan token secara langsung (chunk-by-chunk) sembari memicu eksekusi tool lebih awal.
+	8. Prefix-Caching Optimization: Penataan urutan prompt statis di bagian paling atas agar server inferensi dapat memakai ulang KV-Cache.
+	9. Selective Needle-in-a-Haystack Retrieval: Penarikan blok teks paling relevan saja sebelum dimasukkan ke model berkapasitas konteks besar.
+	10. Multi-Provider Race-to-First-Token Routing: Pengiriman permintaan ke dua endpoint cepat sekaligus dan membatalkan yang lebih lambat.
+	11. LLMLingua-Style Perplexity Prompt Compression: Pemangkasan kata-kata pengisi berentropi rendah pada dokumen referensi untuk menghemat hingga 50% token.
+	12. Delta-Diff Context Injection: Hanya mengirimkan baris kode atau bagian dokumen yang berubah sejak giliran sebelumnya alih-alih mengirim ulang seluruh file.
+	13. Hierarchical Document Tree Indexing (RAPTOR): Pembuatan pohon ringkasan bertingkat dari paragraf ke bab untuk navigasi dokumen ratusan halaman secara kilat.
+	14. Pre-Computed Repository Map (PageRank Symbol Graph): Pemeringkatan fungsi dan kelas terpenting dalam proyek agar selalu masuk prioritas konteks utama.
+	15. Streaming JSON Partial-Object Hydration: Pemrosesan objek JSON yang masih mengalir (streaming) agar antarmuka pengguna mulai merender hasil sebelum generasi selesai.
+
+6. 3D Spatial Understanding, CAD & Engineering Simulation (15 Teknik)
+
+• Kemampuan Target & Upgrade: Perancangan objek 3D parametrik, tata letak PCB presisi, konversi gambar teknik 2D, hingga simulasi ketahanan fisik dan aliran fluida headless.
+• 15 Teknik Realisasi:
+	1. Automated Multi-View Orthographic Rendering: Pengambilan gambar objek 3D otomatis dari 6 sudut pandang standar dalam satu kanvas gabungan.
+	2. Code-First Parametric CAD Generation: Pembuatan geometri presisi melalui skrip OpenSCAD, CadQuery, atau Blender Python API.
+	3. Headless 3D-to-2D Technical Drawing Projection: Konversi otomatis model 3D menjadi proyeksi ortografis 2D lengkap dengan garis dimensi (DXF/SVG).
+	4. Programmatic PCB Schematic & Netlist Synthesis: Perancangan rangkaian elektronik dan tata letak PCB berbasis skrip (SKiDL / KiCad Python API).
+	5. Automated Design Rule Check (DRC) Feedback Loop: Eksekusi pemeriksaan aturan manufaktur PCB dan tabrakan mekanis untuk diperbaiki berulang.
+	6. Headless FEA & CFD Solver Integration: Penyambungan agen ke mesin simulasi fisika (CalculiX, OpenFOAM) untuk membaca hasil tegangan atau aliran.
+	7. Point-Cloud & Mesh Topology Inspection: Ekstraksi metrik matematis (volume, luas permukaan, manifold check) sebagai data teks pendamping visual.
+	8. Depth-Map & Normal-Map Conditioning: Pembuatan peta kedalaman dan kontur permukaan untuk membantu model Vision memahami kedalaman 3D.
+	9. Parametric Sweep Optimization: Pengujian otomatis puluhan variasi ukuran desain untuk mencari konfigurasi paling ringan atau kuat.
+	10. STEP/STL Automated Asset Pipeline: Konversi dan validasi otomatis antar-format standar industri manufaktur dan pencetakan 3D.
+	11. SPICE Circuit Behavior Simulation Loop: Pengujian simulasi kelistrikan (Ngspice) pada skema rangkaian sebelum masuk ke tahap tata letak PCB.
+	12. 3D Print Slicer & Overhang Analysis (PrusaSlicer CLI): Pemeriksaan otomatis kebutuhan support, estimasi waktu cetak, dan titik lemah lapisan cetak 3D.
+	13. Cross-Sectional Slicing Render Inspection: Pemotongan melintang model 3D secara terprogram untuk memeriksa rongga internal dan ketebalan dinding.
+	14. Bill-of-Materials (BOM) & Component Sourcing Matcher: Ekstraksi otomatis daftar komponen mekanis/elektronik beserta pemeriksaan ketersediaan ukuran standar.
+	15. Kinematic & Collision Assembly Verification: Simulasi pergerakan sendi mekanis (assembly constraints) untuk memastikan komponen bergerak tanpa saling bertabrakan.
+
+7. Native-Like Audio & Video Multimodal Intelligence (15 Teknik)
+
+• Kemampuan Target & Upgrade: Pemahaman rekaman suara dan video panjang dengan deteksi nada bicara, pemisahan pembicara, analisis gerakan frame, dan pencarian momen instan.
+• 15 Teknik Realisasi:
+	1. Local Whisper Diarized Transcription: Transkripsi audio berkecepatan tinggi dengan pemisahan identitas pembicara dan stempel waktu presisi.
+	2. Acoustic Event & Prosody Feature Extraction: Ekstraksi metadata emosi, nada bicara, jeda, dan suara latar memakai model audio lokal (YAMNet/librosa).
+	3. Scene-Change Keyframe Extraction: Pengambilan bingkai gambar video hanya saat terjadi perubahan adegan signifikan menggunakan FFmpeg.
+	4. Temporal Video Grid Stitching: Penggabungan 4–9 frame berurutan menjadi satu gambar kolase berstempel waktu agar model Vision paham gerakan.
+	5. Adaptive Frame-Rate Sampling: Penyesuaian frekuensi pengambilan gambar (tinggi saat ada gerakan cepat, rendah saat adegan statis).
+	6. Audio-Visual Timestamp Alignment: Penggabungan transkrip suara dan deskripsi visual ke dalam satu linimasa terpadu sebelum dianalisis.
+	7. Voice Activity Detection (VAD) Segmentation: Pemotongan bagian hening secara otomatis (Silero VAD) untuk memangkas beban pemrosesan audio.
+	8. Multimodal Embedding Video Indexing: Pengindeksan klip video ke dalam database vektor agar agen bisa mencari momen spesifik secara instan.
+	9. Hardware-Accelerated FFmpeg Pipeline: Pemanfaatan akselerasi GPU/iGPU lokal untuk ekstraksi dan pengodean ulang aliran video beresolusi tinggi.
+	10. Real-Time Ring-Buffer Audio Streaming: Pemrosesan potongan suara langsung dari mikrofon melalui penyangga memori melingkar untuk interaksi live.
+	11. Optical Flow Motion Vector Summarization: Perhitungan arah dan kecepatan pergerakan objek antar-bingkai sebagai metadata tekstual bagi LLM.
+	12. Video-OCR & Slide-Deck Change Extractor: Deteksi dan ekstraksi teks dari papan tulis, slide presentasi, atau layar coding di dalam video.
+	13. Multi-Track Audio Language & Accent Routing: Deteksi bahasa otomatis per segmen untuk memilih model transkripsi paling akurat.
+	14. Highlight & Chapter Boundary Segmentation: Pemotongan otomatis video berdurasi jam-jaman menjadi bab topik terstruktur dengan ringkasan per segmen.
+	15. Lip-Sync & Active-Speaker Visual Attribution: Pencocokan gerakan bibir di bingkai video dengan jalur suara untuk memastikan siapa yang sedang berbicara.
+
+8. Autonomous Software Engineering & DevOps Lifecycle (15 Teknik)
+
+• Kemampuan Target & Upgrade: Siklus pengembangan perangkat lunak penuh mulai dari arsitektur, penulisan tes, debugging otomatis, audit keamanan, hingga deployment kontainer.
+• 15 Teknik Realisasi:
+	1. Test-Driven Generation Loop (Red-Green-Refactor): Pemaksaan agen menulis unit tes yang gagal terlebih dahulu sebelum menulis kode implementasi.
+	2. AST-Level Surgical Code Patching: Penyuntingan kode berbasis pohon sintaks (Tree-sitter) agar tidak merusak baris kode di luar target.
+	3. Automated Git Bisect Root-Cause Hunting: Pencarian otomatis commit penyebab bug melalui pengujian biner di riwayat Git.
+	4. Static Application Security Testing (SAST) Gate: Pemindaian kerentanan keamanan otomatis (Bandit/Semgrep) sebelum kode dinyatakan selesai.
+	5. Dependency Graph & Impact Radius Analysis: Pemetaan keterkaitan antar-modul untuk mencegah perubahan satu fungsi merusak fitur lain.
+	6. Ephemeral Preview Environment Spinning: Pembuatan kontainer uji coba sementara (Docker Compose) untuk memverifikasi aplikasi web secara nyata.
+	7. Automated Fuzzing & Edge-Case Synthesis: Pembuatan input acak ekstrem untuk menguji ketahanan fungsi terhadap crash.
+	8. Self-Healing CI/CD Pipeline Runner: Eksekusi skrip build lokal yang otomatis memperbaiki error dependensi atau konflik versi pustaka.
+	9. Multi-Agent Code Review & Diff Auditing: Peninjauan pull request internal oleh agen auditor terpisah untuk mendeteksi anti-pattern.
+	10. Automated Documentation & OpenAPI Sync: Pembaruan otomatis dokumentasi teknis dan skema API setiap kali struktur kode berubah.
+	11. Mutation Testing Quality Verification: Penyuntikan bug kecil buatan ke kode untuk memastikan rangkaian tes yang ditulis AI benar-benar mampu menangkap kesalahan.
+	12. Database Schema Migration & Seed Generator: Pembuatan otomatis skrip migrasi database (Alembic/Prisma) beserta data tiruan realistis untuk pengujian.
+	13. Performance Profiling & Bottleneck Flamegraph Analysis: Pengukuran waktu eksekusi fungsi (cProfile/perf) untuk mengoptimalkan bagian kode yang lambat.
+	14. License & Supply-Chain Vulnerability Auditing: Pemeriksaan otomatis kepatuhan lisensi open-source dan kerentanan CVE pada setiap paket yang diinstal.
+	15. Automated Container Image Multi-Stage Hardening: Pembuatan Dockerfile ramping dan aman (non-root) untuk kesiapan produksi.
+
+9. Deep Research, Fact-Verification & Data Science (15 Teknik)
+
+• Kemampuan Target & Upgrade: Riset mendalam lintas puluhan sumber web/akademik dengan triangulasi fakta anti-halusinasi serta analisis data skala gigabita.
+• 15 Teknik Realisasi:
+	1. Recursive Query Decomposition & Expansion: Pemecahan pertanyaan riset luas menjadi puluhan sub-kueri pencarian spesifik secara bertingkat.
+	2. Headless Browser Deep-Scraping & Markdown Extraction: Pengambilan isi penuh artikel/PDF web yang diblokir crawler biasa memakai Playwright + Trafilatura.
+	3. Cross-Source Triangulation & Contradiction Detection: Pembandingan fakta dari minimal 3 sumber berbeda untuk menandai informasi yang bertentangan.
+	4. Inline Citation Provenance Tracking: Penyimpanan tautan sumber asli dan kutipan langsung di setiap klaim fakta yang disusun agen.
+	5. Automated Exploratory Data Analysis (EDA) Pipeline: Skrip Python standar yang langsung memeriksa distribusi, nilai kosong, dan korelasi pada dataset baru.
+	6. Statistical Hypothesis & A/B Significance Testing: Pengujian statistik formal (p-value, interval kepercayaan) sebelum agen menarik kesimpulan dari data.
+	7. Automated Visualization & Chart Critique Loop: Pembuatan grafik (Matplotlib/Plotly) yang lalu dilihat kembali oleh agen Vision untuk memastikan label terbaca rapi.
+	8. Structured Knowledge Graph Extraction: Pembangunan graf hubungan entitas dari ratusan dokumen agar agen bisa menjawab pertanyaan relasional kompleks.
+	9. DuckDB / Polars Out-of-Core Data Processing: Pengolahan tabel data berukuran gigabita di laptop lokal tanpa kehabisan RAM.
+	10. Automated Executive Report Synthesis: Penyusunan laporan terstruktur lengkap dengan ringkasan eksekutif, tabel perbandingan, dan lampiran metodologi.
+	11. Academic ArXiv / Semantic Scholar Citation Snowballing: Penelusuran otomatis daftar pustaka dan sitasi maju-mundur pada makalah ilmiah.
+	12. Automated Feature Engineering & AutoML Benchmarking: Pengujian otomatis berbagai model prediksi tabular (LightGBM/XGBoost) dengan validasi silang.
+	13. Source Credibility & Recency Weighting: Penilaian otomatis otoritas domain dan tanggal publikasi agar data terbaru selalu diprioritaskan.
+	14. Primary-Source Table & Financial Filing Parser: Ekstraksi presisi tabel angka dari laporan keuangan atau dokumen PDF multi-kolom tanpa pergeseran baris.
+	15. Claim-by-Claim Entailment Verification: Pemeriksaan ulang setiap kalimat laporan akhir terhadap kutipan sumber untuk memastikan nol klaim mengada-ada.
+
+10. Security, Governance, Cost-Control & Self-Evolution (15 Teknik)
+
+• Kemampuan Target & Upgrade: Pertahanan berlapis terhadap kebocoran data/kunci API, kontrol biaya nol-rupiah, dan kemampuan sistem mempelajari skill baru secara mandiri.
+• 15 Teknik Realisasi:
+	1. Prompt-Injection & Untrusted Data Sanitization: Pemisahan tegas antara instruksi sistem dan data mentah dari web/dokumen untuk mencegah pembajakan agen.
+	2. PII & Secret Redaction Middleware: Penyaringan otomatis kunci API, kata sandi, dan data sensitif sebelum prompt dikirim ke server cloud.
+	3. Capability-Based Access Control (CBAC) per Agent: Pembatasan hak akses tool (misalnya agen riset hanya boleh membaca web, dilarang menulis ke disk).
+	4. Human-Approval Gate for High-Risk Actions: Penghentian otomatis dengan konfirmasi pengguna sebelum agen menjalankan perintah berisiko tinggi.
+	5. Autonomous Skill Crystallization: Pengubahan otomatis alur kerja sukses yang rumit menjadi file skill baru agar bisa dipakai ulang secara instan.
+	6. Failure-Mode Taxonomy & Self-Patching Rules: Pencatatan pola kesalahan agen untuk memperbarui aturan system prompt secara otomatis.
+	7. Token-Cost & Quota Telemetry Dashboard: Pencatatan konsumsi token, latensi, dan sisa kuota RPM tiap model secara real-time.
+	8. Deterministic Replay & Audit Trail Logging: Perekaman seluruh input, keputusan router, dan hasil tool untuk penelusuran ulang (debugging) setiap sesi.
+	9. Network Egress Allowlisting: Pembatasan koneksi internet kontainer agen hanya ke domain tepercaya yang diizinkan.
+	10. Graceful Degradation & Offline Local Fallback: Pengalihan otomatis ke model lokal ringan (Ollama/llama.cpp) jika koneksi internet atau API cloud terputus.
+	11. Dual-LLM Quarantine Pattern for Untrusted Inputs: Menggunakan model terisolasi tanpa akses tool untuk merangkum halaman web mencurigakan sebelum dibaca agen utama.
+	12. Cryptographic File-Integrity & Tamper Detection: Pemeriksaan hash SHA-256 pada file konfigurasi inti agar agen tidak bisa memodifikasi aturan keamanannya sendiri.
+	13. Per-Task Token & Time Circuit Breaker: Pemutus sirkuit otomatis jika satu sub-tugas menghabiskan terlalu banyak iterasi tanpa kemajuan nyata.
+	14. Automated Prompt & Routing A/B Benchmark Suite: Pengujian berkala akurasi dan kecepatan konfigurasi orkestrator menggunakan dataset evaluasi lokal.
+	15. Zero-Trust Ephemeral Secret Injection: Penyuntikan variabel rahasia hanya ke dalam memori proses tool saat eksekusi tanpa pernah menyimpannya di log.
+
+11. Creative Studio: Image, Video & Audio Synthesis (15 Teknik)
+
+• Kemampuan Target & Upgrade (Adopsi Midjourney, Veo, Suno): Produksi aset visual, diagram animasi, video presentasi, sulih suara natural, dan musik latar secara terpadu dalam satu alur kerja.
+• 15 Teknik Realisasi:
+	1. ComfyUI Headless Workflow API Orchestration: Pengendalian pipeline generatif lokal/cloud melalui JSON grafis ComfyUI tanpa membuka antarmuka manual.
+	2. ControlNet & IP-Adapter Spatial Conditioning: Penguncian pose, tata letak sketsa, dan konsistensi karakter/gaya visual antar-gambar.
+	3. Automated Prompt-Expansion & Aesthetic Scoring: Agen penulis prompt visual otomatis yang menilai hasil gambar lewat model skor estetika (CLIP/Aesthetic Predictor) sebelum dipilih.
+	4. Programmatic SVG, Manim & Motion Graphics: Pembuatan diagram vektor presisi dan animasi edukasi/teknik berbasis kode Python (Manim/Cairo).
+	5. Local Neural Text-to-Speech (Kokoro / Piper / F5-TTS): Sintesis suara manusia natural multibahasa dan kloning suara lokal berlatensi rendah.
+	6. Audio Stem Separation & Mastering Pipeline: Pemisahan vokal dan musik latar otomatis (Demucs) serta penyelarasan volume (FFmpeg Loudnorm).
+	7. Image-to-Video Keyframe Interpolation: Pembuatan transisi video halus dari gambar diam memakai model difusi video ringan atau interpolasi frame (RIFE).
+	8. Automated Subtitle Burn-In & Kinetic Typography: Penyelarasan otomatis takarir (caption) berstempel waktu langsung ke dalam render video akhir.
+	9. Brand & Style-Guide Token Enforcement: Penyuntikan otomatis palet warna, tipografi, dan aturan desain ke setiap generator aset visual.
+	10. Visual Asset Versioning & Side-by-Side Diff Grid: Pembuatan lembar kontak (contact sheet) otomatis untuk membandingkan variasi hasil desain sekaligus.
+	11. AI Image Upscaling & Face/Detail Restoration: Peningkatan resolusi aset visual hingga 4K memakai model super-resolution ringan (Real-ESRGAN).
+	12. Automated Foley & Sound-Effect Synchronization: Penyisipan otomatis efek suara berdasarkan deteksi kejadian visual pada linimasa video.
+	13. Multi-Aspect-Ratio Smart Outpainting & Cropping: Penyesuaian otomatis rasio dimensi aset (16:9, 9:16, 1:1) tanpa memotong subjek utama.
+	14. Programmatic MIDI & Algorithmic Music Composition: Pembuatan melodi dan musik latar bebas royalti melalui sintesis MIDI atau model audio ringan.
+	15. Automated Video Assembly & Transition Editing (MoviePy/FFmpeg): Penyuntingan otomatis potongan klip, transisi, dan B-roll menjadi video utuh siap publikasi.
+
+12. Live Real-Time Voice & Proactive Ambient Assistant (15 Teknik)
+
+• Kemampuan Target & Upgrade (Adopsi GPT Voice & Gemini Live): Percakapan suara dua arah real-time yang bisa disela kapan saja, melihat layar secara langsung, dan memberi bantuan proaktif di latar belakang.
+• 15 Teknik Realisasi:
+	1. Full-Duplex WebRTC / WebSocket Audio Transport: Jalur komunikasi audio dua arah berlatensi rendah antara mikrofon/speaker lokal dan orkestrator.
+	2. Sub-Second VAD & Barge-In Interruption Handler: Deteksi suara pengguna (Silero VAD) yang langsung memotong suara AI saat pengguna mulai berbicara.
+	3. Sentence-Level Streaming TTS Chunking: Pemecahan teks respons AI per klausa kalimat agar suara langsung diputar sebelum seluruh jawaban selesai diketik.
+	4. Continuous Screen-Diff Context Buffer: Pengambilan cuplikan layar berkala yang hanya diperbarui ke memori saat pengguna berpindah jendela atau aplikasi.
+	5. Event-Driven OS Watcher & Proactive Triggers: Pemantau sistem (notifikasi, clipboard, perubahan file, error terminal) yang memicu saran AI tanpa diminta.
+	6. Emotion & Speech-Rate Mirroring: Penyesuaian kecepatan dan intonasi suara TTS berdasarkan tempo bicara pengguna.
+	7. Wake-Word & Push-to-Talk Local Listener: Pendeteksi kata pemicu ringan di CPU lokal (OpenWakeWord) agar mikrofon tidak mengirim data terus-menerus.
+	8. Dual-Brain Fast-Talker / Slow-Thinker Split: Model cepat menjawab basa-basi dalam <500 ms sementara model berat memproses tugas rumit di latar belakang.
+	9. Real-Time Meeting Co-Pilot & Action Extractor: Pendengar rapat daring yang menampilkan poin bantahan, fakta pendukung, dan daftar tugas secara langsung di layar.
+	10. Multimodal Gaze & Pointer Highlighting: Penandaan visual langsung di layar pengguna (lingkaran/panah overlay) saat AI memandu langkah demi langkah.
+	11. Acoustic Echo Cancellation (AEC) & Noise Suppression: Pembersihan suara kipas laptop dan gema speaker secara real-time (RNNoise/WebRTC APM).
+	12. Turn-Taking & Backchanneling Predictor: Prediksi jeda alami percakapan agar AI tahu kapan pengguna masih berpikir vs sudah selesai berbicara.
+	13. Ambient Clipboard Intelligence: Analisis otomatis teks, error kode, atau tautan yang baru disalin pengguna untuk menyiapkan tindakan cepat.
+	14. Low-Latency Speculative Filler Phrases: Pemutaran respons jembatan alami ("Sebentar, saya cek datanya...") saat tugas berat membutuhkan waktu >2 detik.
+	15. Context-Aware Do-Not-Disturb & Focus Mode: Penahanan notifikasi proaktif secara otomatis saat pengguna terdeteksi sedang mengetik cepat atau presentasi layar penuh.
+
+13. Personal Knowledge Twin & Cross-App Ecosystem Sync (15 Teknik)
+
+• Kemampuan Target & Upgrade (Adopsi NotebookLM & Google Workspace): Otak kedua pribadi yang mengindeks seluruh dokumen, catatan, email, dan jadwal dengan sitasi presisi tingkat paragraf serta sintesis audio podcast.
+• 15 Teknik Realisasi:
+	1. Automated Multi-Format Document Ingestion Pipeline: Penguraian otomatis PDF, DOCX, PPTX, EPUB, dan halaman web menjadi Markdown bersih (Docling/Marker).
+	2. Hybrid GraphRAG & Vector Memory Architecture: Penggabungan pencarian semantik vektor dengan graf relasi konsep agar AI memahami keterkaitan lintas dokumen.
+	3. Paragraph-Level Bounding-Box Citation Grounding: Penautan setiap jawaban AI ke nomor halaman dan koordinat paragraf persis di dokumen sumber.
+	4. Two-Host Conversational Podcast Synthesizer: Konversi otomatis dokumen riset panjang menjadi skrip dialog dua pembawa acara lengkap dengan audio dua suara berbeda.
+	5. Bi-Directional CalDAV / IMAP / Local Vault Sync: Sinkronisasi dua arah dengan kalender, email, dan brankas catatan lokal (Obsidian/Logseq).
+	6. Temporal Entity & Preference Decay Tracking: Pencatatan kronologis fakta pribadi dengan peluruhan bobot informasi usang agar memori tetap relevan.
+	7. Automated Spaced-Repetition Flashcard & Quiz Engine: Pembuatan otomatis kartu hafalan (Anki) dan kuis evaluasi dari materi yang baru dipelajari pengguna.
+	8. Cross-Document Contradiction & Gap Auditor: Pemindaian seluruh koleksi catatan untuk menemukan inkonsistensi data atau topik yang belum terjawab.
+	9. Zero-Knowledge Local Encryption Vault: Penyimpanan indeks memori pribadi dalam database terenkripsi lokal (SQLCipher) agar tetap aman di perangkat sendiri.
+	10. Context-Aware Daily Briefing & Triage Compiler: Penyusunan otomatis ringkasan jadwal, tenggat proyek, dan prioritas email setiap pagi.
+	11. Automated Zettelkasten Backlink & Tag Generator: Penautan otomatis catatan baru ke catatan lama yang relevan di dalam brankas pengetahuan lokal.
+	12. Conversational Study-Guide & Mind-Map Generator: Penyusunan otomatis panduan belajar terstruktur dan peta konsep visual dari tumpukan materi kuliah/riset.
+	13. Incremental File-System Watcher Indexing: Pembaruan indeks memori secara seketika begitu ada file baru disimpan atau diubah di folder kerja.
+	14. Person & Relationship CRM Memory Graph: Pencatatan riwayat interaksi, komitmen, dan topik pembahasan dengan setiap kontak kerja.
+	15. Multi-Persona Audio Briefing Modes: Pilihan gaya ringkasan audio mulai dari diskusi santai dua pembawa acara, debat kritis, hingga ringkasan eksekutif cepat.
+
+14. Interactive Generative UI & Live Artifact Canvas (15 Teknik)
+
+• Kemampuan Target & Upgrade (Adopsi Claude Artifacts & Gemini Canvas): Kanvas interaktif langsung di samping obrolan untuk merender aplikasi mini, grafik data nyata, simulator fisika, dan editor dokumen kolaboratif.
+• 15 Teknik Realisasi:
+	1. Hot-Reloading Sandboxed React/HTML Canvas: Panel pratinjau instan yang langsung merender komponen web interaktif buatan AI tanpa proses build rumit.
+	2. Bidirectional UI-to-Agent State Binding: Interaksi pengguna pada tombol atau slider di kanvas langsung mengirim data balik ke agen untuk memicu perhitungan ulang.
+	3. Inline Diff & Targeted Section Revision: Kemampuan memblok bagian tertentu pada dokumen/kode di kanvas dan meminta revisi tanpa menulis ulang seluruh isi.
+	4. Live Data-Bound Dashboard Synthesis: Pembuatan grafik interaktif (ECharts/Plotly/D3) yang terhubung langsung ke file CSV/SQLite lokal.
+	5. Interactive Diagram & Flowchart Code Rendering: Generasi otomatis diagram arsitektur, ERD database, dan mind-map interaktif (Mermaid/Excalidraw/React Flow).
+	6. Client-Side WebAssembly (Pyodide) Execution: Penjalankan skrip Python dan simulasi numerik langsung di dalam browser kanvas untuk respons instan.
+	7. Multi-Version Artifact Branching & Comparison: Penyimpanan tiap revisi kanvas sebagai cabang versi yang bisa dibandingkan berdampingan.
+	8. One-Click Standalone Export Bundler: Pengemasan hasil kanvas interaktif menjadi satu file HTML mandiri, PDF siap cetak, atau paket proyek siap pakai.
+	9. Schema-Driven Dynamic Form Generator: Pembuatan otomatis formulir input visual setiap kali agen membutuhkan banyak parameter dari pengguna.
+	10. Visual DOM Element Inspector for User Feedback: Pengguna cukup mengklik elemen visual di kanvas untuk memberi instruksi perubahan pada bagian tersebut.
+	11. Live 3D WebGL / Three.js Viewport Embed: Pratinjau interaktif objek 3D yang bisa diputar dan diperbesar langsung di dalam kanvas obrolan.
+	12. Collaborative Rich-Text & Markdown Block Editor: Penyuntingan dokumen bersama antara pengguna dan AI dengan pelacakan perubahan (track changes).
+	13. Interactive Math & Equation Sandbox (KaTeX + GeoGebra/Desmos): Visualisasi grafik fungsi matematika interaktif yang bisa digeser parameternya.
+	14. Console Error & Runtime Log Auto-Capture: Penangkapan otomatis galat JavaScript/Python di dalam kanvas agar AI langsung memperbaikinya tanpa diminta.
+	15. Responsive Mobile/Desktop Viewport Switcher: Tombol penguji tampilan antarmuka dalam berbagai ukuran layar langsung di panel pratinjau.
+
+15. Real-World Web Commerce, API Integration & Physical IoT Bridge (15 Teknik)
+
+• Kemampuan Target & Upgrade (Adopsi Operator/Action Agents & Embedded AI): Penghubung kecerdasan AI ke layanan SaaS, otomasi dokumen kantor, transaksi berizin, hingga kendali perangkat keras IoT dan mikrokontroler.
+• 15 Teknik Realisasi:
+	1. OpenAPI / Swagger Auto-Connector Synthesis: Pembuatan otomatis pembungkus (wrapper) tool MCP hanya dengan membaca URL dokumentasi API layanan apa pun.
+	2. OAuth2 & Encrypted Credential Vault Proxy: Manajemen token autentikasi layanan eksternal secara aman tanpa pernah memperlihatkan rahasia ke LLM.
+	3. Human-Signed Transaction & Checkout Escrow: Eksekusi pengisian keranjang belanja atau pemesanan daring yang berhenti tepat sebelum pembayaran untuk tanda tangan pengguna.
+	4. MQTT & Home Assistant Hardware Bridge: Pengendalian sensor, aktuator, kamera IP, dan perangkat IoT lokal melalui protokol MQTT standar.
+	5. Serial / USB / GPIO Embedded Device Interface: Komunikasi langsung agen dengan papan mikrokontroler (ESP32, Arduino, Raspberry Pi) untuk pembacaan sensor dan flashing kode.
+	6. Webhook & Cron-Scheduled Event Automations: Integrasi dua arah dengan pemicu eksternal (Telegram, Discord, Slack, n8n) untuk menjalankan tugas terjadwal.
+	7. Stealth Anti-Bot Browser Session Persistence: Penggunaan profil browser autentik terkelola untuk menavigasi portal web kompleks tanpa kehilangan sesi login.
+	8. Structured Web-Table & Price-Tracker Scraper: Pemantauan berkala perubahan harga, stok, atau pengumuman web dengan notifikasi selisih otomatis.
+	9. Automated Document & Spreadsheet Office Pipeline: Pembuatan dan pengisian file Excel berformula, dokumen Word ber-template, dan slide PowerPoint secara terprogram.
+	10. Cryptographic Action Receipt & Compliance Log: Penandatanganan kriptografis setiap transaksi atau perintah fisik yang dieksekusi agen sebagai bukti audit sah.
+	11. GraphQL Introspection Query Builder: Pemetaan otomatis skema GraphQL layanan modern untuk menyusun kueri data presisi tanpa dokumentasi manual.
+	12. Local Network Device Discovery (mDNS / UPnP / Nmap): Pemindaian perangkat pintar, printer, atau server lokal di jaringan rumah/kantor untuk integrasi otomatis.
+	13. Automated Invoice, Receipt & OCR Accounting Parser: Ekstraksi data struk belanja dan faktur PDF langsung ke pembukuan spreadsheet lokal.
+	14. Multi-Channel Notification Escalation Router: Pengiriman peringatan penting melalui jalur bertingkat (notifikasi desktop, Telegram, hingga panggilan suara darurat).
+	15. Rate-Polite Distributed Web Crawler with Sitemap Parsing: Penjelajahan struktur situs web secara sopan dan efisien untuk mengumpulkan katalog produk atau dokumentasi.
+
+16. Autonomous Game Design, Procedural Worlds & NPC Simulation (15 Teknik)
+
+• Kemampuan Target & Upgrade (Adopsi Genie / World Models & Game AI): Pembuatan aset game, logika mekanik, level prosedural, serta agen NPC yang memiliki memori, emosi, dan tujuan hidup otonom.
+• 15 Teknik Realisasi:
+	1. Headless Godot / Unity CLI Build & Test Runner: Pengendalian mesin game secara terprogram untuk menyusun adegan, skrip, dan menguji build tanpa klik manual.
+	2. Procedural Level & Dungeon Grammar Generation: Pembangkitan peta, ruang bawah tanah, dan bioma berbasis aturan (Wave Function Collapse / L-Systems).
+	3. Memory-Driven Autonomous NPC Behavior Trees: Pemberian memori jangka panjang dan rutinitas harian pada karakter NPC agar bereaksi dinamis terhadap pemain.
+	4. Automated Playtesting & Balance Simulation Bot: Agen pemain otomatis yang memainkan game ribuan kali untuk mendeteksi bug peta atau senjata yang terlalu kuat.
+	5. Shader & Procedural Material Code Synthesis (GLSL/HLSL): Penulisan kode shader air, api, pencahayaan, dan tekstur prosedural secara matematis.
+	6. Dynamic Narrative & Branching Dialogue Graph: Pengelolaan alur cerita bercabang yang menyesuaikan dialog karakter berdasarkan riwayat keputusan pemain.
+	7. 2D Sprite-Sheet & Tileset Grid Slicer/Generator: Pembuatan dan pemotongan otomatis lembar animasi karakter 2D agar siap pakai di mesin game.
+	8. Physics Ragdoll & Collision Hitbox Auto-Fitting: Penyesuaian otomatis batas tumbukan (collider) agar sesuai dengan bentuk mesh 3D karakter.
+	9. Adaptive Difficulty & Telemetry Pacing Engine: Penyesuaian tingkat kesulitan musuh secara real-time berdasarkan performa dan tingkat stres pemain.
+	10. Procedural Soundscape & Adaptive Music Stem Mixer: Pencampuran jalur musik latar yang berubah intensitasnya saat pemain memasuki pertarungan.
+	11. NavMesh & Pathfinding Bottleneck Analyzer: Pengujian otomatis jalur navigasi AI musuh agar tidak tersangkut di sudut rintangan peta.
+	12. Automated Localization & Cultural String Extractor: Ekstraksi seluruh teks dialog game dan penerjemahan kontekstual ke berbagai bahasa.
+	13. Economy & Loot-Drop Monte Carlo Balancer: Simulasi distribusi hadiah dan mata uang dalam game untuk mencegah inflasi ekonomi virtual.
+	14. Voxel & Heightmap Terrain Sculpting Scripts: Pembuatan kontur pegunungan, sungai, dan gua 3D melalui fungsi kebisingan (Perlin/Simplex noise).
+	15. Automated Trailer & Gameplay Highlight Recorder: Perekaman otomatis momen aksi terbaik saat playtesting untuk bahan promosi.
+
+17. Mathematical Theorem Proving, Symbolic Computation & Formal Logic (15 Teknik)
+
+• Kemampuan Target & Upgrade (Adopsi AlphaProof / AlphaGeometry): Penalaran matematika tingkat olimpiade dan verifikasi logika formal yang dijamin 100% bebas kesalahan hitung melalui pembuktian simbolik.
+• 15 Teknik Realisasi:
+	1. Lean 4 / Coq Formal Proof Assistant Integration: Penerjemahan argumen matematika ke bahasa pembuktian formal untuk diverifikasi kebenarannya oleh kernel Lean.
+	2. SymPy Symbolic Algebra & Calculus Engine: Penyelesaian integral, persamaan diferensial, dan penyederhanaan aljabar secara eksak tanpa pembulatan.
+	3. Z3 SMT Constraint & Satisfiability Solver: Pemecahan masalah logika kompleks, penjadwalan, dan verifikasi perangkat lunak menggunakan solver Z3.
+	4. Neuro-Symbolic Autoformalization Pipeline: Konversi soal cerita matematika bahasa alami menjadi rumus logika formal secara otomatis.
+	5. Automated Counterexample Search & Falsification: Pencarian nilai input spesifik yang mematahkan konjektur atau rumus yang diajukan pengguna.
+	6. Geometric Construction & Synthetic Diagram Solver: Pembuktian teorema geometri melalui konstruksi titik bantu dan relasi sudut terprogram.
+	7. Numerical Precision & Arbitrary-Precision Arithmetic (mpmath): Perhitungan numerik hingga ratusan digit desimal untuk mencegah galat floating-point.
+	8. Linear & Mixed-Integer Optimization Modeling (OR-Tools/SciPy): Penyelesaian masalah optimasi rantai pasok, rute, dan alokasi sumber daya secara matematis.
+	9. Step-by-Step LaTeX Derivation & Dimensional Analysis: Penulisan penurunan rumus lengkap disertai pemeriksaan otomatis konsistensi satuan fisika.
+	10. Monte Carlo Stochastic Simulation Engine: Pemodelan probabilitas dan analisis risiko pada sistem dengan variabel acak tinggi.
+	11. Graph Theory & Network Topology Analyzer (NetworkX): Analisis jalur terpendek, aliran maksimum, dan sentralitas jaringan kompleks.
+	12. Symbolic Regression & Equation Discovery (PySR): Penemuan rumus matematika tersembunyi dari sekumpulan titik data eksperimen mentah.
+	13. Automated Proof-Tree Pruning & Lemma Caching: Penyimpanan teorema perantara (lemma) yang sudah terbukti agar bisa dipakai ulang di pembuktian berikutnya.
+	14. Differential Equation Phase-Portrait Visualizer: Pembuatan plot medan vektor dan stabilitas sistem dinamis secara otomatis.
+	15. Cryptographic & Number-Theoretic Verification Suite: Pengujian sifat bilangan prima, aritmetika modular, dan protokol kriptografi secara presisi.
+
+18. Scientific Discovery, Bioinformatics & Molecular Simulation (15 Teknik)
+
+• Kemampuan Target & Upgrade (Adopsi AlphaFold / Co-Scientist): Asisten riset sains komputasional untuk eksplorasi literatur biomedis, analisis sekuens genetik, desain molekul, dan perancangan eksperimen laboratorium.
+• 15 Teknik Realisasi:
+	1. RDKit Cheminformatics & SMILES Molecular Manipulation: Analisis struktur kimia, perhitungan berat molekul, kelarutan, dan sifat obat-obatan secara terprogram.
+	2. Biopython Sequence Alignment & Genomic Parser: Pengolahan data DNA/RNA/protein (FASTA/GenBank) serta pencarian kemiripan sekuens.
+	3. Protein Structure Viewer & Contact-Map Analyzer: Inspeksi koordinat 3D struktur protein (PDB) dan jarak ikatan antar-asam amino.
+	4. PubMed / bioRxiv Automated Literature Hypothesis Miner: Penambangan ribuan abstrak biomedis untuk menemukan hubungan gen-penyakit yang belum dieksplorasi.
+	5. Molecular Docking & Binding Affinity Estimator (AutoDock Vina CLI): Simulasi interaksi ikatan antara kandidat ligan obat dan target protein.
+	6. Automated Lab Protocol & Wet-Lab SOP Generator: Penyusunan langkah eksperimen laboratorium terperinci lengkap dengan perhitungan molaritas dan pengenceran.
+	7. Chemical Safety & SDS Hazard Compliance Checker: Pemeriksaan otomatis lembar data keselamatan bahan kimia (MSDS/SDS) sebelum merancang prosedur.
+	8. Epidemiological & Compartment Differential Modeling (SIR/SEIR): Simulasi penyebaran populasi dan dinamika ekologi berbasis persamaan diferensial.
+	9. Spectroscopy & Chromatography Peak Analyzer: Pembacaan dan interpretasi data spektrum NMR, MS, atau HPLC dari file mentah instrumen.
+	10. Automated Experimental Design (DoE) & Factorial Matrix: Perancangan matriks percobaan efisien (Taguchi/Response Surface) untuk meminimalkan jumlah uji lab.
+	11. Materials Science Crystal Structure Inspector (Pymatgen): Analisis kisi kristal, celah pita energi, dan sifat material baru.
+	12. Clinical Trial & Meta-Analysis Forest-Plot Synthesizer: Penggabungan data statistik dari berbagai studi klinis menjadi analisis meta terpadu.
+	13. Gene Ontology & Pathway Enrichment Mapper: Pemetaan daftar gen ke dalam jalur biologis dan fungsi seluler terkait.
+	14. Hypothesis Tournament & Peer-Review Simulator: Evaluasi kompetitif berbagai hipotesis ilmiah oleh agen pengulas kritis sebelum eksperimen dijalankan.
+	15. Reproducible Jupyter / Quarto Scientific Notebook Packager: Pengemasan seluruh kode analisis, data mentah, dan narasi ilmiah dalam satu dokumen yang bisa direproduksi ulang.
+
+19. Hyper-Personalized Adaptive Tutor & Skill Mastery Coach (15 Teknik)
+
+• Kemampuan Target & Upgrade (Adopsi Khanmigo / LearnLM): Sistem pembelajaran adaptif yang memetakan tingkat pemahamanmu secara presisi, menyesuaikan gaya penjelasan, dan melatih keterampilan melalui praktik langsung.
+• 15 Teknik Realisasi:
+	1. Bayesian Knowledge Tracing (BKT) Mastery Graph: Pemodelan probabilistik tingkat penguasaanmu pada setiap sub-topik keahlian secara real-time.
+	2. Socratic Guided-Discovery Questioning Mode: Alih-alih langsung memberi jawaban akhir, AI memandu lewat pertanyaan pancingan bertahap agar pemahaman melekat kuat.
+	3. Dynamic Zone-of-Proximal-Development Calibration: Penyesuaian otomatis tingkat kesulitan soal latihan agar selalu berada tepat di atas batas kemampuanmu saat ini.
+	4. Misconception Diagnosis & Targeted Remediation: Identifikasi akar kesalahpahaman konsep dari pola jawaban salah yang kamu berikan.
+	5. Multi-Modal Concept Analogy & Mental-Model Builder: Penjelasan konsep abstrak menggunakan analogi visual, diagram interaktif, dan contoh dunia nyata.
+	6. Feynman-Technique Teach-Back Evaluator: Memintamu menjelaskan kembali suatu topik dengan bahasamu sendiri lalu AI mengoreksi bagian yang kurang tepat.
+	7. Interactive Coding & Math Sandbox Exercises: Pembuatan soal praktik langsung lengkap dengan auto-grader dan petunjuk bertingkat (progressive hints).
+	8. Spaced-Repetition Retention Scheduler (FSRS Algorithm): Penjadwalan ulang kuis penyegaran memori tepat sebelum kurva kelupaanmu turun.
+	9. Roleplay Scenario & Language Immersion Simulator: Latihan percakapan bahasa asing, wawancara kerja, atau negosiasi bisnis dengan evaluasi tata bahasa dan nada.
+	10. Personalized Curriculum & Milestone Roadmap Generator: Penyusunan silabus belajar terstruktur berdasarkan target waktu, latar belakang, dan gaya belajarmu.
+	11. Error-Log & Weak-Spot Drill Synthesizer: Pembuatan paket latihan khusus yang menargetkan jenis kesalahan yang paling sering kamu lakukan.
+	12. Cognitive Load & Pacing Monitor: Pemecahan materi padat menjadi potongan mikro (micro-learning) saat sesi belajar mulai terasa berat.
+	13. Real-World Project-Based Capstone Designer: Perancangan proyek praktis nyata di akhir modul untuk menguji gabungan semua keterampilan yang dipelajari.
+	14. Cross-Domain Concept Bridging: Menghubungkan topik baru yang sedang dipelajari dengan bidang yang sudah kamu kuasai sebelumnya.
+	15. Learning Analytics & Skill-Tree Progress Visualizer: Tampilan peta pohon keahlian interaktif yang menunjukkan topik mana yang sudah dikuasai dan langkah berikutnya.
+
+20. Edge-Cloud Hybrid Optimization, Hardware Acceleration & Self-Hosting (15 Teknik)
+
+• Kemampuan Target & Upgrade (Adopsi Local-First & Hardware-Aware AI): Optimalisasi penuh agar seluruh arsitektur orkestrasi berjalan ringan, responsif, dan hemat daya di perangkat lokal (CPU/iGPU/NPU/GPU) sambil bersinergi mulus dengan 5 endpoint cloud NIM.
+• 15 Teknik Realisasi:
+	1. Hybrid Edge-Cloud Task Offloading Router: Pemilahan tugas sensitif/latensi rendah ke model lokal dan tugas penalaran berat ke API cloud NIM secara otomatis.
+	2. Quantized Local Inference Engine (GGUF / EXL2 / ONNX): Menjalankan model pendamping lokal berukuran 3B–14B dengan kuantisasi 4-bit/FP8 yang hemat RAM.
+	3. NPU & iGPU Hardware Execution Provider Routing: Pemanfaatan akselerator NPU (OpenVINO/DirectML) dan GPU terintegrasi untuk tugas embedding, VAD, dan OCR tanpa membebani CPU utama.
+	4. FlashAttention & PagedAttention KV-Cache Management: Optimalisasi penggunaan memori saat menjalankan model lokal berkapasitas konteks panjang.
+	5. Speculative Decoding (Draft-Target Acceleration): Penggunaan model lokal super-kecil (0.5B–1.5B) untuk menebak token berikutnya dan mempercepat generasi hingga 2–3x lipat.
+	6. Dynamic Model Hot-Swapping & Memory Unloading: Memuat model lokal ke RAM/VRAM hanya saat dibutuhkan dan langsung membebaskannya setelah selesai.
+	7. Batched Embedding & Reranker Microservice: Penggabungan permintaan vektorisasi dokumen ke dalam batch paralel agar pengindeksan ribuan file berlangsung cepat.
+	8. Local Vector & Relational Unified Engine (SQLite-VSS / LanceDB): Penyimpanan database vektor dan relasional dalam satu file lokal tanpa memerlukan server berat terpisah.
+	9. Zero-Copy Shared Memory IPC Between Agents: Pertukaran data gambar/audio antar-proses lokal melalui memori bersama untuk menghilangkan latensi baca-tulis disk.
+	10. Thermal & Battery-Aware Compute Throttling: Penyesuaian otomatis intensitas pemrosesan lokal saat laptop menggunakan baterai atau suhu perangkat meningkat.
+	11. Offline-First Progressive Sync Queue: Penyimpanan antrean tugas saat koneksi internet terputus dan sinkronisasi otomatis ke NIM begitu jaringan kembali pulih.
+	12. Lightweight Container & Process Supervisor (Systemd / PM2): Manajemen seluruh layanan latar belakang dengan konsumsi memori minimal dan auto-restart instan.
+	13. Network Compression & Binary Serialization (Protobuf/MsgPack): Pemadatan paket komunikasi internal antar-modul orkestrator untuk mengurangi beban jaringan.
+	14. Multi-Account NIM Endpoint Health & Latency Prober: Pemantauan berkala waktu respons setiap endpoint NIM untuk menghindari server yang sedang melambat.
+	15. One-Command Declarative Environment Replicator: Pengemasan seluruh konfigurasi orkestrator, MCP, dan dependensi ke dalam satu skrip instalasi portabel lintas perangkat.

@@ -1,0 +1,25 @@
+{
+ "id": "plan-20261219-113045-ad91",
+ "title": "Test plan",
+ "notes": "",
+ "created": "2026-12-19T04:30:45Z",
+ "updated": "2026-12-19T04:30:57Z",
+ "steps": [
+  {
+   "n": 1,
+   "desc": "Test all swarm tools",
+   "status": "done"
+  },
+  {
+   "n": 2,
+   "desc": "Verify results",
+   "status": "done"
+  },
+  {
+   "n": 3,
+   "desc": "Report summary",
+   "status": "done"
+  }
+ ],
+ "artifact_id": "20261219-113045-0e97b4"
+}

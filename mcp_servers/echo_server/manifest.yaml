@@ -1,0 +1,18 @@
+name: echo_server
+version: "1.0.0"
+description: "Simple echo server for testing MCP infrastructure"
+capabilities:
+  - echo
+  - add
+transport: stdio
+command:
+  - python
+  - echo_mcp.py
+env: {}
+health_check: "/health"
+rate_limit:
+  requests: 100
+  window: 60
+metadata:
+  host: "127.0.0.1"
+  port: 8010

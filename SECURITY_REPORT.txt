@@ -1,0 +1,6 @@
+# Security Scan Report
+
+Scanned: 2026-12-16T01:37:00.936534Z
+Total files: 58
+
+## ✅ No real secrets detected (only placeholders).

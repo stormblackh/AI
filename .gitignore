@@ -1,0 +1,43 @@
+# --- Rahasia & Environment ---
+.env
+.env.*
+!.env.example
+.venv/
+.venv-bpy/
+venv/
+__pycache__/
+*.py[cod]
+
+# --- Folder Backup & Cache Lokal ---
+.backup_*/
+backups/
+quarantine/
+logs/
+*.log
+
+# --- File Runtime, Lock, & Database Lokal ---
+*.lock
+*.pid
+router_status.json
+data.db
+*.sqlite3
+hitl_audit.jsonl
+
+# --- Model AI & Aset Hasil Generate Berat ---
+models/
+artifacts/
+images/
+test_output/
+eval_results/
+redteam_reports/
+*.glb
+*.obj
+*.fbx
+.png
+{{OUTPUT_PATH}}.*
+
+# --- IDE & OS ---
+.kilo/
+.vscode/
+.idea/
+.DS_Store

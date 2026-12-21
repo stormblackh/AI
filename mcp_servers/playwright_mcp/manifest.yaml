@@ -1,0 +1,53 @@
+name: playwright_mcp
+version: "2.0.0"
+description: "Playwright browser automation MCP server with visual debugging"
+capabilities:
+  - browser_navigate
+  - browser_click
+  - browser_type
+  - browser_screenshot
+  - browser_evaluate
+  - browser_pdf
+  - browser_wait
+  - browser_get_content
+  - browser_new_session
+  - browser_close_session
+  - browser_list_sessions
+  - browser_find_elements
+  - browser_describe_page
+  - browser_assert_visual
+  - browser_record_start
+  - browser_record_stop
+  - browser_annotate_screenshot
+  - browser_highlight_element
+  - browser_live_view_start
+  - browser_live_view_stop
+transport: stdio
+command:
+  - python
+  - playwright_mcp.py
+env:
+  PLAYWRIGHT_HEADLESS: "true"
+  PLAYWRIGHT_BROWSER: "chromium"
+  PLAYWRIGHT_TIMEOUT: "30000"
+  PLAYWRIGHT_VISUAL_DEBUGGER: "false"
+  PLAYWRIGHT_VISUAL_HOST: "127.0.0.1"
+  PLAYWRIGHT_VISUAL_PORT: "8021"
+  PLAYWRIGHT_VISUAL_MAX_FPS: "10"
+  PLAYWRIGHT_VISUAL_SCREENSHOT_QUALITY: "80"
+  PLAYWRIGHT_VISUAL_ENABLE_DOM: "true"
+  PLAYWRIGHT_VISUAL_ENABLE_CONSOLE: "true"
+  PLAYWRIGHT_VISUAL_ENABLE_NETWORK: "true"
+health_check: "/health"
+rate_limit:
+  requests: 100
+  window: 60
+metadata:
+  host: "127.0.0.1"
+  port: 8020
+  visual_debugger_port: 8021
+  requires:
+    - playwright
+    - aiohttp
+    - pillow
+  install: "pip install playwright aiohttp pillow && playwright install chromium"

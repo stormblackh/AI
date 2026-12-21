@@ -1,0 +1,17 @@
+name: context7_mcp
+version: "1.0.0"
+description: "Context7 documentation lookup MCP server"
+capabilities:
+  - context7_docs
+transport: stdio
+command:
+  - python
+  - context7_mcp.py
+env: {}
+health_check: "/health"
+rate_limit:
+  requests: 100
+  window: 60
+metadata:
+  host: "127.0.0.1"
+  port: 8011

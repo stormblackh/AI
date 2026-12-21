@@ -1,0 +1,17 @@
+name: sequential_thinking_mcp
+version: "1.0.0"
+description: "Step-by-step reasoning / sequential thinking MCP server"
+capabilities:
+  - sequential_thinking
+transport: stdio
+command:
+  - python
+  - sequential_thinking_mcp.py
+env: {}
+health_check: "/health"
+rate_limit:
+  requests: 100
+  window: 60
+metadata:
+  host: "127.0.0.1"
+  port: 8012

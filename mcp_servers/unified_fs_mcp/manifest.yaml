@@ -1,0 +1,23 @@
+name: unified_fs
+version: "1.0.0"
+description: Unified filesystem abstraction for multiple storage backends (local, Google Drive, S3, HTTP)
+transport: stdio
+command: python
+args: ["-m", "unified_fs_mcp"]
+capabilities:
+  - fs_list
+  - fs_read
+  - fs_write
+  - fs_stat
+  - fs_search
+  - fs_mkdir
+  - fs_delete
+  - fs_copy
+  - fs_move
+env:
+  - GOOGLE_DRIVE_CREDENTIALS_JSON
+  - GOOGLE_DRIVE_TOKEN_JSON
+  - AWS_ACCESS_KEY_ID
+  - AWS_SECRET_ACCESS_KEY
+  - AWS_REGION
+  - AWS_S3_ENDPOINT

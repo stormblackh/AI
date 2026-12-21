@@ -1,0 +1,201 @@
+"""
+Phase 8: Evaluation, Guardrails & Observability
+
+This package provides comprehensive evaluation and observability tools for AI systems:
+- Auto evaluation with golden datasets
+- Safety guardrails (NeMo Guardrails + Llama Guard)
+- Hallucination detection (RAGAS, TruLens)
+- Semantic caching (GPTCache/Redis)
+- OpenTelemetry telemetry
+- A/B testing framework
+- Unified evaluation harness
+"""
+
+from .auto_evals import (
+    AutoEvaluator, 
+    TestCase, 
+    TestResult, 
+    TestSuite, 
+    EvaluationReport,
+    ComparisonStrategy,
+    TestStatus,
+    Judge,
+    ExactMatchJudge,
+    SemanticSimilarityJudge,
+    CodeExecutionJudge,
+    RegexJudge,
+    ContainsJudge,
+    JSONEqualJudge,
+    create_evaluator,
+)
+from .guardrails import (
+    GuardrailsEngine, 
+    Policy, 
+    GuardrailViolation,
+    PolicyRule,
+    ViolationType,
+    Action,
+    Severity,
+    LlamaGuardClassifier,
+    NeMoGuardrailsEngine,
+    PIIDetector,
+    ToxicityDetector,
+    JailbreakDetector,
+    HallucinationDetector,
+    create_guardrails_engine,
+)
+from .hallucination_check import (
+    HallucinationChecker, 
+    GroundednessMetrics,
+    GroundednessChecker,
+    RAGASChecker,
+    TruLensChecker,
+    RAGPipelineIntegration,
+    MetricType,
+    create_hallucination_checker,
+)
+from .semantic_cache import (
+    SemanticCache, 
+    CacheEntry,
+    CacheConfig,
+    CacheBackend,
+    EvictionPolicy,
+    CacheStorage,
+    MemoryStorage,
+    RedisStorage,
+    EmbeddingProvider,
+    SentenceTransformerEmbedding,
+    OpenAIEmbedding,
+    GPTCacheAdapter,
+    create_semantic_cache,
+)
+from .telemetry import (
+    Telemetry, 
+    TraceContext, 
+    MetricData,
+    TelemetryConfig,
+    ExporterType,
+    GenAIAttributes,
+    get_telemetry,
+    init_telemetry,
+)
+from .ab_testing import (
+    ABTest, 
+    Experiment, 
+    ExperimentResult,
+    ExperimentConfig,
+    ExperimentManager,
+    ExperimentMetric,
+    ExperimentStatus,
+    Variant,
+    VariantStatus,
+    MetricType as ABMetricType,
+    StatisticalTest,
+    ChiSquareTest,
+    TTest,
+    ZTest,
+    SequentialTest,
+    create_experiment,
+)
+from .eval_harness import (
+    EvalHarness, 
+    HarnessConfig, 
+    HarnessResult,
+    HarnessRunner,
+    HarnessStatus,
+    create_harness,
+    create_harness_runner,
+)
+
+__all__ = [
+    # auto_evals
+    "AutoEvaluator",
+    "TestCase",
+    "TestResult", 
+    "TestSuite",
+    "EvaluationReport",
+    "ComparisonStrategy",
+    "TestStatus",
+    "Judge",
+    "ExactMatchJudge",
+    "SemanticSimilarityJudge",
+    "CodeExecutionJudge",
+    "RegexJudge",
+    "ContainsJudge",
+    "JSONEqualJudge",
+    "create_evaluator",
+    # guardrails
+    "GuardrailsEngine",
+    "Policy",
+    "GuardrailViolation",
+    "PolicyRule",
+    "ViolationType",
+    "Action",
+    "Severity",
+    "LlamaGuardClassifier",
+    "NeMoGuardrailsEngine",
+    "PIIDetector",
+    "ToxicityDetector",
+    "JailbreakDetector",
+    "HallucinationDetector",
+    "create_guardrails_engine",
+    # hallucination_check
+    "HallucinationChecker",
+    "GroundednessMetrics",
+    "GroundednessChecker",
+    "RAGASChecker",
+    "TruLensChecker",
+    "RAGPipelineIntegration",
+    "MetricType",
+    "create_hallucination_checker",
+    # semantic_cache
+    "SemanticCache",
+    "CacheEntry",
+    "CacheConfig",
+    "CacheBackend",
+    "EvictionPolicy",
+    "CacheStorage",
+    "MemoryStorage",
+    "RedisStorage",
+    "EmbeddingProvider",
+    "SentenceTransformerEmbedding",
+    "OpenAIEmbedding",
+    "GPTCacheAdapter",
+    "create_semantic_cache",
+    # telemetry
+    "Telemetry",
+    "TraceContext",
+    "MetricData",
+    "TelemetryConfig",
+    "ExporterType",
+    "GenAIAttributes",
+    "get_telemetry",
+    "init_telemetry",
+    # ab_testing
+    "ABTest",
+    "Experiment",
+    "ExperimentResult",
+    "ExperimentConfig",
+    "ExperimentManager",
+    "ExperimentMetric",
+    "ExperimentStatus",
+    "Variant",
+    "VariantStatus",
+    "MetricType",
+    "StatisticalTest",
+    "ChiSquareTest",
+    "TTest",
+    "ZTest",
+    "SequentialTest",
+    "create_experiment",
+    # eval_harness
+    "EvalHarness",
+    "HarnessConfig",
+    "HarnessResult",
+    "HarnessRunner",
+    "HarnessStatus",
+    "create_harness",
+    "create_harness_runner",
+]
+
+__version__ = "1.0.0"

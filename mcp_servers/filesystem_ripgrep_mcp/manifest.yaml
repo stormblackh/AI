@@ -1,0 +1,24 @@
+name: filesystem_ripgrep_mcp
+version: "1.0.0"
+description: "Fast file search using glob patterns and ripgrep with Python fallback"
+capabilities:
+  - file_search
+  - glob
+  - ripgrep
+  - file_read
+transport: stdio
+command:
+  - python
+  - filesystem_ripgrep_mcp.py
+env:
+  RG_PATH: ""  # Optional: custom path to ripgrep binary
+health_check: "/health"
+rate_limit:
+  requests: 100
+  window: 60
+metadata:
+  host: "127.0.0.1"
+  port: 8020
+  requires_ripgrep: false
+  max_file_size_mb: 10
+  max_search_results: 100

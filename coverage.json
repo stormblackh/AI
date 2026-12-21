@@ -1,0 +1,1976 @@
+{
+ "inti": [
+  {
+   "no": 1,
+   "teknik": "Hierarchical Supervisor-Worker Routing",
+   "status": "LAMA",
+   "modul": "orchestration/hierarchical_supervisor.py"
+  },
+  {
+   "no": 2,
+   "teknik": "Dynamic Tool Schema Filtering (RAG-for-Tools)",
+   "status": "LAMA",
+   "modul": "tool_use/tool_rag.py"
+  },
+  {
+   "no": 3,
+   "teknik": "Token-Bucket Rate-Limit & Multi-Key Rotation",
+   "status": "LAMA+",
+   "modul": "nvidia_key_router.py + quota_scheduler.py (+ degraded-function handler v11)"
+  },
+  {
+   "no": 4,
+   "teknik": "Silent Auto-Continuation Token Stitching",
+   "status": "LAMA",
+   "modul": "nvidia_key_router.py (_auto_continue)"
+  },
+  {
+   "no": 5,
+   "teknik": "Parallel Map-Reduce Context Chunking",
+   "status": "LAMA",
+   "modul": "orchestration/map_reduce.py"
+  },
+  {
+   "no": 6,
+   "teknik": "Externalized State-Machine & Git Micro-Commit",
+   "status": "LAMA",
+   "modul": "orchestration/state_machine.py + swarm_agent_tools (checkpoint)"
+  },
+  {
+   "no": 7,
+   "teknik": "OS Accessibility Tree + SoM Hybrid",
+   "status": "BARU",
+   "modul": "os_control/accessibility_tree.py + browser/visual_grounding.py"
+  },
+  {
+   "no": 8,
+   "teknik": "Code-First Parametric CAD & 6-View Render",
+   "status": "BARU*",
+   "modul": "cad_engineering/ (gate 3D)"
+  },
+  {
+   "no": 9,
+   "teknik": "Formal Verification & Deterministic Error Reflection",
+   "status": "BARU",
+   "modul": "formal_math/ + nvidia_key_router.py (error reflection)"
+  },
+  {
+   "no": 10,
+   "teknik": "Autonomous Skill Crystallization",
+   "status": "LAMA",
+   "modul": "autonomous/skill_synthesis.py + skill_registry.py"
+  }
+ ],
+ "aspek": {
+  "1": {
+   "judul": "Multi-Agent Orchestration & Tool Ecosystem",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Hierarchical Supervisor-Worker Routing",
+     "status": "LAMA",
+     "modul": "orchestration/hierarchical_supervisor.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Dynamic Tool Schema Filtering (RAG-for-Tools)",
+     "status": "LAMA",
+     "modul": "tool_use/tool_rag.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Model Context Protocol (MCP) Multiplexing",
+     "status": "LAMA",
+     "modul": "mcp_gateway.py + mcp_registry.py + mcp_config.yaml"
+    },
+    {
+     "no": 4,
+     "teknik": "Constrained JSON Grammar Decoding",
+     "status": "LAMA",
+     "modul": "inference/constrained_decoding.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Sandboxed MicroVM / Container Execution",
+     "status": "LAMA",
+     "modul": "protocols/ (wasi) + sandbox_security/"
+    },
+    {
+     "no": 6,
+     "teknik": "Hybrid Lexical-Semantic File Indexing",
+     "status": "LAMA",
+     "modul": "rag/hybrid_search.py + filesystem_ripgrep_mcp"
+    },
+    {
+     "no": 7,
+     "teknik": "Declarative Skill Registry (Markdown-to-Tool)",
+     "status": "LAMA",
+     "modul": "skill_registry.py + .kilo/skill/"
+    },
+    {
+     "no": 8,
+     "teknik": "Deterministic Tool-Call Retry with Error Reflection",
+     "status": "LAMA+",
+     "modul": "nvidia_key_router.py (error reflection v11: degraded function)"
+    },
+    {
+     "no": 9,
+     "teknik": "Parallel Fan-Out / Fan-In Tool Execution",
+     "status": "LAMA",
+     "modul": "tool_use/parallel_tools.py"
+    },
+    {
+     "no": 10,
+     "teknik": "Idempotency Key & Side-Effect Guardrails",
+     "status": "LAMA",
+     "modul": "tool_use/idempotency.py"
+    },
+    {
+     "no": 11,
+     "teknik": "Blackboard Shared-Memory Architecture",
+     "status": "LAMA",
+     "modul": "autonomous/blackboard.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Auction-Based Dynamic Task Bidding",
+     "status": "BARU",
+     "modul": "orchestration/auction_bidding.py"
+    },
+    {
+     "no": 13,
+     "teknik": "Sub-Agent Context Isolation & Summarized Handoff",
+     "status": "LAMA",
+     "modul": "orchestration/swarm_handoff.py"
+    },
+    {
+     "no": 14,
+     "teknik": "Dependency-DAG Execution Scheduler",
+     "status": "BARU",
+     "modul": "orchestration/dag_scheduler.py"
+    },
+    {
+     "no": 15,
+     "teknik": "Cross-Model Adversarial Debate Protocol",
+     "status": "LAMA",
+     "modul": "orchestration/adversarial_debate.py"
+    }
+   ]
+  },
+  "2": {
+   "judul": "Adaptive Reasoning & Cognitive Depth: Low – Max+",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Complexity-Aware Semantic Router",
+     "status": "BARU",
+     "modul": "reasoning/complexity_router.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Dynamic Token-Budget Allocation",
+     "status": "LAMA",
+     "modul": "inference/dynamic_sampling.py + reasoning_engine.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Self-Consistency Majority Voting",
+     "status": "LAMA",
+     "modul": "test_time_compute/ (best-of-N, ensemble voting)"
+    },
+    {
+     "no": 4,
+     "teknik": "Tree-of-Thoughts (ToT) Branching Search",
+     "status": "LAMA",
+     "modul": "reasoning/tot_engine.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Monte Carlo Tree Search (MCTS) Planning",
+     "status": "BARU",
+     "modul": "reasoning/mcts.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Iterative Critic-Refiner Loop",
+     "status": "LAMA",
+     "modul": "critique_generator.py + evaluation/"
+    },
+    {
+     "no": 7,
+     "teknik": "Test-Time Compute Scaling",
+     "status": "LAMA",
+     "modul": "test_time_compute/adaptive_compute.py"
+    },
+    {
+     "no": 8,
+     "teknik": "Step-Back Prompting Abstraction",
+     "status": "LAMA",
+     "modul": "reasoning/step_back.py"
+    },
+    {
+     "no": 9,
+     "teknik": "Formal Verification & Solver Gatekeeping",
+     "status": "BARU",
+     "modul": "formal_math/ (solvers, counterexample, proof_assistants)"
+    },
+    {
+     "no": 10,
+     "teknik": "Cascading Model Escalation",
+     "status": "LAMA",
+     "modul": "orchestration/cascade_router.py"
+    },
+    {
+     "no": 11,
+     "teknik": "Graph-of-Thoughts (GoT) Non-Linear Synthesis",
+     "status": "LAMA",
+     "modul": "reasoning/got_engine.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Counterfactual Red-Teaming & Falsification",
+     "status": "LAMA",
+     "modul": "reasoning/contrastive_decoding.py + data_eng/counterfactual.py"
+    },
+    {
+     "no": 13,
+     "teknik": "Decomposed Least-to-Most Prompting",
+     "status": "LAMA",
+     "modul": "reasoning/least_to_most.py + task_decomposer.py"
+    },
+    {
+     "no": 14,
+     "teknik": "Analogical Case-Based Reasoning Retrieval",
+     "status": "BARU",
+     "modul": "reasoning/case_based.py"
+    },
+    {
+     "no": 15,
+     "teknik": "Uncertainty Calibration & Confidence Scoring",
+     "status": "BARU",
+     "modul": "reasoning/uncertainty.py"
+    }
+   ]
+  },
+  "3": {
+   "judul": "Persistent Autonomy & Long-Horizon Execution: 24+ Jam",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Event-Driven Autonomous Daemon Loop",
+     "status": "LAMA",
+     "modul": "autonomous/ooda_loop.py + async_task_queue.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Externalized State-Machine Checkpointing",
+     "status": "LAMA",
+     "modul": "self_healing/durable_checkpointing.py + orchestration/state_machine.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Automated Git Micro-Commit Versioning",
+     "status": "LAMA",
+     "modul": "workflows/git_worktree_iso.py + swarm_agent_tools (checkpoint)"
+    },
+    {
+     "no": 4,
+     "teknik": "Token-Bucket Rate-Limit Shaping",
+     "status": "LAMA",
+     "modul": "nvidia_key_router.py (token-bucket) + quota_scheduler.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Multi-Key Round-Robin Load Balancing",
+     "status": "LAMA",
+     "modul": "nvidia_key_router.py (multi-key LRU rotasi)"
+    },
+    {
+     "no": 6,
+     "teknik": "Hierarchical Context Compaction",
+     "status": "LAMA",
+     "modul": "context_pruner.py + fast_context/window.py (v11)"
+    },
+    {
+     "no": 7,
+     "teknik": "Episodic & Procedural Memory Retrieval",
+     "status": "LAMA",
+     "modul": "memory/episodic_memory.py + lessons/agent_lessons.jsonl"
+    },
+    {
+     "no": 8,
+     "teknik": "Watchdog Heartbeat & Deadlock Recovery",
+     "status": "BARU",
+     "modul": "self_healing/watchdog.py"
+    },
+    {
+     "no": 9,
+     "teknik": "Goal-Drift & Hypothesis Validation Checks",
+     "status": "BARU",
+     "modul": "self_healing/goal_drift.py"
+    },
+    {
+     "no": 10,
+     "teknik": "Human-in-the-Loop Asynchronous Interrupts",
+     "status": "LAMA",
+     "modul": "hitl_checkpoints.py + autonomous/confidence_escalation.py"
+    },
+    {
+     "no": 11,
+     "teknik": "Adaptive Exponential Backoff with Jitter",
+     "status": "BARU",
+     "modul": "self_healing/backoff.py + nvidia_key_router.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Curriculum-Based Subgoal Decomposition",
+     "status": "LAMA",
+     "modul": "autonomous/htn_planner.py + dynamic_replanner.py"
+    },
+    {
+     "no": 13,
+     "teknik": "Automated Resource & Disk Quota Garbage Collection",
+     "status": "BARU",
+     "modul": "self_healing/gc_collector.py"
+    },
+    {
+     "no": 14,
+     "teknik": "Cross-Session Semantic Wake-Up Briefing",
+     "status": "BARU",
+     "modul": "self_healing/wake_up_briefing.py"
+    },
+    {
+     "no": 15,
+     "teknik": "Experiment Matrix Tracking (MLflow/SQLite Style)",
+     "status": "BARU",
+     "modul": "self_healing/experiment_matrix.py + training/experiment_tracking.py"
+    }
+   ]
+  },
+  "4": {
+   "judul": "Computer Use & Cross-Application Desktop Control",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "OS Accessibility Tree Introspection (UIA / AT-SPI)",
+     "status": "BARU",
+     "modul": "os_control/accessibility_tree.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Set-of-Mark (SoM) Visual Grounding",
+     "status": "LAMA",
+     "modul": "browser/visual_grounding.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Hybrid DOM + Vision Browser Control",
+     "status": "LAMA",
+     "modul": "browser/visual_browser.py + dom_distillation.py"
+    },
+    {
+     "no": 4,
+     "teknik": "Headless Virtual Display Isolation (Xvfb / Sandbox)",
+     "status": "BARU",
+     "modul": "os_control/virtual_display.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Perceptual Hash Frame Deduplication",
+     "status": "BARU",
+     "modul": "os_control/frame_dedup.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Action-Space Coordinate Normalization",
+     "status": "BARU",
+     "modul": "os_control/visual_verify.py (normalisasi koordinat 0-1000)"
+    },
+    {
+     "no": 7,
+     "teknik": "Macro-Action Batching",
+     "status": "BARU",
+     "modul": "os_control/action_batching.py (macro-action)"
+    },
+    {
+     "no": 8,
+     "teknik": "Local OCR & Template Matching Fallback",
+     "status": "LAMA",
+     "modul": "multimodal/ocr_layout.py"
+    },
+    {
+     "no": 9,
+     "teknik": "Window-Focus & Process State Locking",
+     "status": "BARU",
+     "modul": "os_control/visual_verify.py + accessibility_tree.py (fokus jendela)"
+    },
+    {
+     "no": 10,
+     "teknik": "Post-Action Visual Diff Verification",
+     "status": "BARU",
+     "modul": "os_control/visual_verify.py (post-action diff)"
+    },
+    {
+     "no": 11,
+     "teknik": "Clipboard & Drag-and-Drop IPC Tunneling",
+     "status": "LAMA",
+     "modul": "os_control/clipboard_monitor.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Keyboard-Shortcut-First Action Policy",
+     "status": "BARU",
+     "modul": "os_control/action_batching.py (shortcut-first)"
+    },
+    {
+     "no": 13,
+     "teknik": "Dynamic Modal & Dialog Blocker Dismissal",
+     "status": "BARU",
+     "modul": "os_control/modal_dismissal.py"
+    },
+    {
+     "no": 14,
+     "teknik": "UI Trajectory Recording & Replay Caching",
+     "status": "BARU",
+     "modul": "os_control/modal_dismissal.py (trajectory replay)"
+    },
+    {
+     "no": 15,
+     "teknik": "Multi-Monitor & Virtual Workspace Awareness",
+     "status": "BARU",
+     "modul": "os_control/visual_verify.py (multi-monitor)"
+    }
+   ]
+  },
+  "5": {
+   "judul": "Fast Mode & Extended Context Memory: 1M+ / 128k+",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Parallel Map-Reduce Document Chunking",
+     "status": "LAMA",
+     "modul": "orchestration/map_reduce.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Silent Auto-Continuation Token Stitching",
+     "status": "LAMA",
+     "modul": "nvidia_key_router.py (_auto_continue stream/nonstream)"
+    },
+    {
+     "no": 3,
+     "teknik": "Speculative Drafting with Local Small Models",
+     "status": "BARU",
+     "modul": "fast_context/speculative_draft.py + edge_cloud/local_engine.py"
+    },
+    {
+     "no": 4,
+     "teknik": "Semantic & Exact-Match Proxy Caching",
+     "status": "LAMA",
+     "modul": "evaluation/semantic_cache.py"
+    },
+    {
+     "no": 5,
+     "teknik": "AST-Based Codebase Skeleton Compression",
+     "status": "LAMA",
+     "modul": "ast_repomap.py + rag/ast_chunker.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Context-Aware Sliding Window with Anchor Tokens",
+     "status": "BARU",
+     "modul": "fast_context/window.py"
+    },
+    {
+     "no": 7,
+     "teknik": "Asynchronous Streaming Pipeline",
+     "status": "LAMA",
+     "modul": "nvidia_key_router.py (SSE streaming)"
+    },
+    {
+     "no": 8,
+     "teknik": "Prefix-Caching Optimization",
+     "status": "LAMA",
+     "modul": "rag/prompt_cache.py"
+    },
+    {
+     "no": 9,
+     "teknik": "Selective Needle-in-a-Haystack Retrieval",
+     "status": "BARU",
+     "modul": "fast_context/needle.py"
+    },
+    {
+     "no": 10,
+     "teknik": "Multi-Provider Race-to-First-Token Routing",
+     "status": "BARU",
+     "modul": "fast_context/race_first_token.py"
+    },
+    {
+     "no": 11,
+     "teknik": "LLMLingua-Style Perplexity Prompt Compression",
+     "status": "BARU",
+     "modul": "fast_context/llmlingua.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Delta-Diff Context Injection",
+     "status": "BARU",
+     "modul": "fast_context/delta_diff.py"
+    },
+    {
+     "no": 13,
+     "teknik": "Hierarchical Document Tree Indexing (RAPTOR)",
+     "status": "BARU",
+     "modul": "fast_context/raptor.py"
+    },
+    {
+     "no": 14,
+     "teknik": "Pre-Computed Repository Map (PageRank Symbol Graph)",
+     "status": "LAMA",
+     "modul": "ast_repomap.py (PageRank symbol graph)"
+    },
+    {
+     "no": 15,
+     "teknik": "Streaming JSON Partial-Object Hydration",
+     "status": "BARU",
+     "modul": "fast_context/stream_json.py"
+    }
+   ]
+  },
+  "6": {
+   "judul": "3D Spatial Understanding, CAD & Engineering Simulation",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Automated Multi-View Orthographic Rendering",
+     "status": "BARU*",
+     "modul": "cad_engineering/views.py (6-view orthographic)"
+    },
+    {
+     "no": 2,
+     "teknik": "Code-First Parametric CAD Generation",
+     "status": "BARU*",
+     "modul": "cad_engineering/parametric.py (OpenSCAD/CadQuery)"
+    },
+    {
+     "no": 3,
+     "teknik": "Headless 3D-to-2D Technical Drawing Projection",
+     "status": "BARU*",
+     "modul": "cad_engineering/drawing.py (DXF/SVG)"
+    },
+    {
+     "no": 4,
+     "teknik": "Programmatic PCB Schematic & Netlist Synthesis",
+     "status": "BARU*",
+     "modul": "cad_engineering/pcb.py (SKiDL/KiCad)"
+    },
+    {
+     "no": 5,
+     "teknik": "Automated Design Rule Check (DRC) Feedback Loop",
+     "status": "BARU*",
+     "modul": "cad_engineering/verification.py (DRC loop)"
+    },
+    {
+     "no": 6,
+     "teknik": "Headless FEA & CFD Solver Integration",
+     "status": "BARU*",
+     "modul": "cad_engineering/solvers.py (CalculiX/OpenFOAM + truss murni)"
+    },
+    {
+     "no": 7,
+     "teknik": "Point-Cloud & Mesh Topology Inspection",
+     "status": "BARU*",
+     "modul": "cad_engineering/mesh_analysis.py + mesh_core.py"
+    },
+    {
+     "no": 8,
+     "teknik": "Depth-Map & Normal-Map Conditioning",
+     "status": "BARU*",
+     "modul": "cad_engineering/maps.py (depth/normal map)"
+    },
+    {
+     "no": 9,
+     "teknik": "Parametric Sweep Optimization",
+     "status": "BARU*",
+     "modul": "cad_engineering/optimization.py (parametric sweep)"
+    },
+    {
+     "no": 10,
+     "teknik": "STEP/STL Automated Asset Pipeline",
+     "status": "BARU*",
+     "modul": "cad_engineering/pipeline.py (STEP/STL)"
+    },
+    {
+     "no": 11,
+     "teknik": "SPICE Circuit Behavior Simulation Loop",
+     "status": "BARU*",
+     "modul": "cad_engineering/verification.py (SPICE/Ngspice)"
+    },
+    {
+     "no": 12,
+     "teknik": "3D Print Slicer & Overhang Analysis (PrusaSlicer CLI)",
+     "status": "BARU*",
+     "modul": "cad_engineering/slicer.py (PrusaSlicer + gcode-lite)"
+    },
+    {
+     "no": 13,
+     "teknik": "Cross-Sectional Slicing Render Inspection",
+     "status": "BARU*",
+     "modul": "cad_engineering/mesh_analysis.py (cross-section)"
+    },
+    {
+     "no": 14,
+     "teknik": "Bill-of-Materials (BOM) & Component Sourcing Matcher",
+     "status": "BARU*",
+     "modul": "cad_engineering/bom.py (BOM + sourcing)"
+    },
+    {
+     "no": 15,
+     "teknik": "Kinematic & Collision Assembly Verification",
+     "status": "BARU*",
+     "modul": "cad_engineering/kinematics.py (FK/IK + collision)"
+    }
+   ]
+  },
+  "7": {
+   "judul": "Native-Like Audio & Video Multimodal Intelligence",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Local Whisper Diarized Transcription",
+     "status": "BARU",
+     "modul": "av_intelligence/transcription.py (Whisper diarized)"
+    },
+    {
+     "no": 2,
+     "teknik": "Acoustic Event & Prosody Feature Extraction",
+     "status": "BARU",
+     "modul": "av_intelligence/prosody.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Scene-Change Keyframe Extraction",
+     "status": "BARU",
+     "modul": "av_intelligence/video_frames.py (scene-change)"
+    },
+    {
+     "no": 4,
+     "teknik": "Temporal Video Grid Stitching",
+     "status": "BARU",
+     "modul": "av_intelligence/video_frames.py (grid stitching)"
+    },
+    {
+     "no": 5,
+     "teknik": "Adaptive Frame-Rate Sampling",
+     "status": "BARU",
+     "modul": "av_intelligence/video_frames.py (adaptive sampling)"
+    },
+    {
+     "no": 6,
+     "teknik": "Audio-Visual Timestamp Alignment",
+     "status": "BARU",
+     "modul": "av_intelligence/timeline.py (AV align)"
+    },
+    {
+     "no": 7,
+     "teknik": "Voice Activity Detection (VAD) Segmentation",
+     "status": "BARU",
+     "modul": "av_intelligence/transcription.py (VAD)"
+    },
+    {
+     "no": 8,
+     "teknik": "Multimodal Embedding Video Indexing",
+     "status": "BARU",
+     "modul": "av_intelligence/indexing.py (embedding index)"
+    },
+    {
+     "no": 9,
+     "teknik": "Hardware-Accelerated FFmpeg Pipeline",
+     "status": "BARU",
+     "modul": "av_intelligence/indexing.py (FFmpeg hwaccel)"
+    },
+    {
+     "no": 10,
+     "teknik": "Real-Time Ring-Buffer Audio Streaming",
+     "status": "BARU",
+     "modul": "av_intelligence/streaming.py (ring buffer)"
+    },
+    {
+     "no": 11,
+     "teknik": "Optical Flow Motion Vector Summarization",
+     "status": "BARU",
+     "modul": "av_intelligence/timeline.py (optical flow)"
+    },
+    {
+     "no": 12,
+     "teknik": "Video-OCR & Slide-Deck Change Extractor",
+     "status": "BARU",
+     "modul": "av_intelligence/video_frames.py (video-OCR)"
+    },
+    {
+     "no": 13,
+     "teknik": "Multi-Track Audio Language & Accent Routing",
+     "status": "BARU",
+     "modul": "av_intelligence/transcription.py (language router)"
+    },
+    {
+     "no": 14,
+     "teknik": "Highlight & Chapter Boundary Segmentation",
+     "status": "BARU",
+     "modul": "av_intelligence/timeline.py (chapter)"
+    },
+    {
+     "no": 15,
+     "teknik": "Lip-Sync & Active-Speaker Visual Attribution",
+     "status": "BARU",
+     "modul": "av_intelligence/streaming.py (lip-sync)"
+    }
+   ]
+  },
+  "8": {
+   "judul": "Autonomous Software Engineering & DevOps Lifecycle",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Test-Driven Generation Loop (Red-Green-Refactor)",
+     "status": "LAMA",
+     "modul": "tdd_loop.py"
+    },
+    {
+     "no": 2,
+     "teknik": "AST-Level Surgical Code Patching",
+     "status": "LAMA",
+     "modul": "diff_editor.py + fix_applicator.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Automated Git Bisect Root-Cause Hunting",
+     "status": "BARU",
+     "modul": "swe_lifecycle/git_bisect.py"
+    },
+    {
+     "no": 4,
+     "teknik": "Static Application Security Testing (SAST) Gate",
+     "status": "LAMA",
+     "modul": "lint_gate.py + guardrails.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Dependency Graph & Impact Radius Analysis",
+     "status": "BARU",
+     "modul": "swe_lifecycle/impact_radius.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Ephemeral Preview Environment Spinning",
+     "status": "BARU",
+     "modul": "swe_lifecycle/preview_env.py"
+    },
+    {
+     "no": 7,
+     "teknik": "Automated Fuzzing & Edge-Case Synthesis",
+     "status": "BARU",
+     "modul": "swe_lifecycle/fuzzer.py"
+    },
+    {
+     "no": 8,
+     "teknik": "Self-Healing CI/CD Pipeline Runner",
+     "status": "LAMA",
+     "modul": "self_correction.py + workflows/ci_cd_orchestrator.py"
+    },
+    {
+     "no": 9,
+     "teknik": "Multi-Agent Code Review & Diff Auditing",
+     "status": "LAMA",
+     "modul": "swarm_agent_tools (swarm_review)"
+    },
+    {
+     "no": 10,
+     "teknik": "Automated Documentation & OpenAPI Sync",
+     "status": "BARU",
+     "modul": "swe_lifecycle/doc_sync.py"
+    },
+    {
+     "no": 11,
+     "teknik": "Mutation Testing Quality Verification",
+     "status": "BARU",
+     "modul": "swe_lifecycle/mutation_testing.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Database Schema Migration & Seed Generator",
+     "status": "LAMA",
+     "modul": "workflows/db_migration.py"
+    },
+    {
+     "no": 13,
+     "teknik": "Performance Profiling & Bottleneck Flamegraph Analysis",
+     "status": "BARU",
+     "modul": "swe_lifecycle/profiler.py (flamegraph)"
+    },
+    {
+     "no": 14,
+     "teknik": "License & Supply-Chain Vulnerability Auditing",
+     "status": "LAMA",
+     "modul": "governance/supply_chain_scan.py"
+    },
+    {
+     "no": 15,
+     "teknik": "Automated Container Image Multi-Stage Hardening",
+     "status": "BARU",
+     "modul": "swe_lifecycle/container_harden.py"
+    }
+   ]
+  },
+  "9": {
+   "judul": "Deep Research, Fact-Verification & Data Science",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Recursive Query Decomposition & Expansion",
+     "status": "BARU",
+     "modul": "research_ds/queries.py + rag/multi_query.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Headless Browser Deep-Scraping & Markdown Extraction",
+     "status": "LAMA",
+     "modul": "browser/ (playwright) + rag/rag_pipeline.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Cross-Source Triangulation & Contradiction Detection",
+     "status": "LAMA",
+     "modul": "evaluation/hallucination_check.py + research_ds/entailment.py (v11)"
+    },
+    {
+     "no": 4,
+     "teknik": "Inline Citation Provenance Tracking",
+     "status": "LAMA",
+     "modul": "rag/contextual_retrieval.py + research_ds/citations.py (v11)"
+    },
+    {
+     "no": 5,
+     "teknik": "Automated Exploratory Data Analysis (EDA) Pipeline",
+     "status": "BARU",
+     "modul": "research_ds/eda.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Statistical Hypothesis & A/B Significance Testing",
+     "status": "BARU",
+     "modul": "research_ds/stats_testing.py"
+    },
+    {
+     "no": 7,
+     "teknik": "Automated Visualization & Chart Critique Loop",
+     "status": "BARU",
+     "modul": "research_ds/charts.py"
+    },
+    {
+     "no": 8,
+     "teknik": "Structured Knowledge Graph Extraction",
+     "status": "BARU",
+     "modul": "research_ds/knowledge_graph.py"
+    },
+    {
+     "no": 9,
+     "teknik": "DuckDB / Polars Out-of-Core Data Processing",
+     "status": "BARU",
+     "modul": "research_ds/outofcore.py"
+    },
+    {
+     "no": 10,
+     "teknik": "Automated Executive Report Synthesis",
+     "status": "BARU",
+     "modul": "research_ds/report.py"
+    },
+    {
+     "no": 11,
+     "teknik": "Academic ArXiv / Semantic Scholar Citation Snowballing",
+     "status": "BARU",
+     "modul": "research_ds/snowballing.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Automated Feature Engineering & AutoML Benchmarking",
+     "status": "BARU",
+     "modul": "research_ds/automl.py"
+    },
+    {
+     "no": 13,
+     "teknik": "Source Credibility & Recency Weighting",
+     "status": "BARU",
+     "modul": "research_ds/credibility.py"
+    },
+    {
+     "no": 14,
+     "teknik": "Primary-Source Table & Financial Filing Parser",
+     "status": "BARU",
+     "modul": "research_ds/table_parser.py"
+    },
+    {
+     "no": 15,
+     "teknik": "Claim-by-Claim Entailment Verification",
+     "status": "BARU",
+     "modul": "research_ds/entailment.py"
+    }
+   ]
+  },
+  "10": {
+   "judul": "Security, Governance, Cost-Control & Self-Evolution",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Prompt-Injection & Untrusted Data Sanitization",
+     "status": "LAMA",
+     "modul": "prompt_security/instruction_separation.py"
+    },
+    {
+     "no": 2,
+     "teknik": "PII & Secret Redaction Middleware",
+     "status": "LAMA",
+     "modul": "rag_security/pii_scrubber.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Capability-Based Access Control (CBAC) per Agent",
+     "status": "LAMA",
+     "modul": "sandbox_security/risk_tiering.py"
+    },
+    {
+     "no": 4,
+     "teknik": "Human-Approval Gate for High-Risk Actions",
+     "status": "LAMA",
+     "modul": "hitl_checkpoints.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Autonomous Skill Crystallization",
+     "status": "LAMA",
+     "modul": "autonomous/skill_synthesis.py + skill_registry.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Failure-Mode Taxonomy & Self-Patching Rules",
+     "status": "BARU",
+     "modul": "sec_ops/failure_taxonomy.py"
+    },
+    {
+     "no": 7,
+     "teknik": "Token-Cost & Quota Telemetry Dashboard",
+     "status": "LAMA",
+     "modul": "evaluation/telemetry.py + nvidia_key_router /status"
+    },
+    {
+     "no": 8,
+     "teknik": "Deterministic Replay & Audit Trail Logging",
+     "status": "BARU",
+     "modul": "sec_ops/audit_trail.py"
+    },
+    {
+     "no": 9,
+     "teknik": "Network Egress Allowlisting",
+     "status": "BARU",
+     "modul": "sec_ops/egress_allowlist.py"
+    },
+    {
+     "no": 10,
+     "teknik": "Graceful Degradation & Offline Local Fallback",
+     "status": "BARU",
+     "modul": "sec_ops/offline_fallback.py + edge_cloud/local_engine.py"
+    },
+    {
+     "no": 11,
+     "teknik": "Dual-LLM Quarantine Pattern for Untrusted Inputs",
+     "status": "LAMA",
+     "modul": "security/dual_llm.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Cryptographic File-Integrity & Tamper Detection",
+     "status": "BARU",
+     "modul": "sec_ops/integrity_guard.py (MANIFEST.sha256)"
+    },
+    {
+     "no": 13,
+     "teknik": "Per-Task Token & Time Circuit Breaker",
+     "status": "LAMA",
+     "modul": "sandbox_security/circuit_breaker.py"
+    },
+    {
+     "no": 14,
+     "teknik": "Automated Prompt & Routing A/B Benchmark Suite",
+     "status": "LAMA",
+     "modul": "evaluation/ab_testing.py"
+    },
+    {
+     "no": 15,
+     "teknik": "Zero-Trust Ephemeral Secret Injection",
+     "status": "BARU",
+     "modul": "sec_ops/secret_injection.py"
+    }
+   ]
+  },
+  "11": {
+   "judul": "Creative Studio: Image, Video & Audio Synthesis",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "ComfyUI Headless Workflow API Orchestration",
+     "status": "BARU",
+     "modul": "creative_studio/comfyui.py"
+    },
+    {
+     "no": 2,
+     "teknik": "ControlNet & IP-Adapter Spatial Conditioning",
+     "status": "BARU",
+     "modul": "creative_studio/comfyui.py (ControlNet/IP-Adapter)"
+    },
+    {
+     "no": 3,
+     "teknik": "Automated Prompt-Expansion & Aesthetic Scoring",
+     "status": "BARU",
+     "modul": "creative_studio/prompt_scoring.py"
+    },
+    {
+     "no": 4,
+     "teknik": "Programmatic SVG, Manim & Motion Graphics",
+     "status": "BARU",
+     "modul": "creative_studio/vector_motion.py (SVG/Manim)"
+    },
+    {
+     "no": 5,
+     "teknik": "Local Neural Text-to-Speech (Kokoro / Piper / F5-TTS)",
+     "status": "BARU",
+     "modul": "creative_studio/tts_audio.py (Kokoro/Piper)"
+    },
+    {
+     "no": 6,
+     "teknik": "Audio Stem Separation & Mastering Pipeline",
+     "status": "BARU",
+     "modul": "creative_studio/tts_audio.py (Demucs/loudnorm)"
+    },
+    {
+     "no": 7,
+     "teknik": "Image-to-Video Keyframe Interpolation",
+     "status": "BARU",
+     "modul": "creative_studio/video_edit.py (RIFE)"
+    },
+    {
+     "no": 8,
+     "teknik": "Automated Subtitle Burn-In & Kinetic Typography",
+     "status": "BARU",
+     "modul": "creative_studio/video_edit.py (subtitle burn-in)"
+    },
+    {
+     "no": 9,
+     "teknik": "Brand & Style-Guide Token Enforcement",
+     "status": "BARU",
+     "modul": "creative_studio/assets.py (style-guide)"
+    },
+    {
+     "no": 10,
+     "teknik": "Visual Asset Versioning & Side-by-Side Diff Grid",
+     "status": "BARU",
+     "modul": "creative_studio/assets.py (diff grid)"
+    },
+    {
+     "no": 11,
+     "teknik": "AI Image Upscaling & Face/Detail Restoration",
+     "status": "BARU",
+     "modul": "creative_studio/assets.py (Real-ESRGAN)"
+    },
+    {
+     "no": 12,
+     "teknik": "Automated Foley & Sound-Effect Synchronization",
+     "status": "BARU",
+     "modul": "creative_studio/tts_audio.py (foley)"
+    },
+    {
+     "no": 13,
+     "teknik": "Multi-Aspect-Ratio Smart Outpainting & Cropping",
+     "status": "BARU",
+     "modul": "creative_studio/video_edit.py (outpaint/crop)"
+    },
+    {
+     "no": 14,
+     "teknik": "Programmatic MIDI & Algorithmic Music Composition",
+     "status": "BARU",
+     "modul": "creative_studio/vector_motion.py (MIDI)"
+    },
+    {
+     "no": 15,
+     "teknik": "Automated Video Assembly & Transition Editing (MoviePy/FFmpeg)",
+     "status": "BARU",
+     "modul": "creative_studio/video_edit.py (assembly)"
+    }
+   ]
+  },
+  "12": {
+   "judul": "Live Real-Time Voice & Proactive Ambient Assistant",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Full-Duplex WebRTC / WebSocket Audio Transport",
+     "status": "BARU",
+     "modul": "live_assistant/transport.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Sub-Second VAD & Barge-In Interruption Handler",
+     "status": "BARU",
+     "modul": "live_assistant/barge_in.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Sentence-Level Streaming TTS Chunking",
+     "status": "BARU",
+     "modul": "live_assistant/speech.py (sentence chunking)"
+    },
+    {
+     "no": 4,
+     "teknik": "Continuous Screen-Diff Context Buffer",
+     "status": "BARU",
+     "modul": "live_assistant/context_buffer.py (screen-diff)"
+    },
+    {
+     "no": 5,
+     "teknik": "Event-Driven OS Watcher & Proactive Triggers",
+     "status": "BARU",
+     "modul": "live_assistant/triggers.py (OS watcher)"
+    },
+    {
+     "no": 6,
+     "teknik": "Emotion & Speech-Rate Mirroring",
+     "status": "BARU",
+     "modul": "live_assistant/speech.py (SpeechMirror)"
+    },
+    {
+     "no": 7,
+     "teknik": "Wake-Word & Push-to-Talk Local Listener",
+     "status": "BARU",
+     "modul": "live_assistant/audio_chain.py (wake-word)"
+    },
+    {
+     "no": 8,
+     "teknik": "Dual-Brain Fast-Talker / Slow-Thinker Split",
+     "status": "BARU",
+     "modul": "live_assistant/dual_brain.py"
+    },
+    {
+     "no": 9,
+     "teknik": "Real-Time Meeting Co-Pilot & Action Extractor",
+     "status": "BARU",
+     "modul": "live_assistant/dual_brain.py (meeting copilot)"
+    },
+    {
+     "no": 10,
+     "teknik": "Multimodal Gaze & Pointer Highlighting",
+     "status": "BARU",
+     "modul": "live_assistant/dual_brain.py (gaze overlay)"
+    },
+    {
+     "no": 11,
+     "teknik": "Acoustic Echo Cancellation (AEC) & Noise Suppression",
+     "status": "BARU",
+     "modul": "live_assistant/audio_chain.py (AEC)"
+    },
+    {
+     "no": 12,
+     "teknik": "Turn-Taking & Backchanneling Predictor",
+     "status": "BARU",
+     "modul": "live_assistant/triggers.py (turn-taking)"
+    },
+    {
+     "no": 13,
+     "teknik": "Ambient Clipboard Intelligence",
+     "status": "BARU",
+     "modul": "live_assistant/triggers.py (clipboard intel)"
+    },
+    {
+     "no": 14,
+     "teknik": "Low-Latency Speculative Filler Phrases",
+     "status": "BARU",
+     "modul": "live_assistant/speech.py (SpeculativeFiller)"
+    },
+    {
+     "no": 15,
+     "teknik": "Context-Aware Do-Not-Disturb & Focus Mode",
+     "status": "BARU",
+     "modul": "live_assistant/context_buffer.py (DND/fokus)"
+    }
+   ]
+  },
+  "13": {
+   "judul": "Personal Knowledge Twin & Cross-App Ecosystem Sync",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Automated Multi-Format Document Ingestion Pipeline",
+     "status": "BARU",
+     "modul": "knowledge_twin/ingest.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Hybrid GraphRAG & Vector Memory Architecture",
+     "status": "LAMA+",
+     "modul": "rag/graphrag.py + knowledge_twin/memory_graph.py (v11)"
+    },
+    {
+     "no": 3,
+     "teknik": "Paragraph-Level Bounding-Box Citation Grounding",
+     "status": "BARU",
+     "modul": "knowledge_twin/citations.py"
+    },
+    {
+     "no": 4,
+     "teknik": "Two-Host Conversational Podcast Synthesizer",
+     "status": "BARU",
+     "modul": "knowledge_twin/podcast.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Bi-Directional CalDAV / IMAP / Local Vault Sync",
+     "status": "BARU",
+     "modul": "knowledge_twin/sync.py (CalDAV/IMAP/vault)"
+    },
+    {
+     "no": 6,
+     "teknik": "Temporal Entity & Preference Decay Tracking",
+     "status": "BARU",
+     "modul": "knowledge_twin/memory_graph.py (decay)"
+    },
+    {
+     "no": 7,
+     "teknik": "Automated Spaced-Repetition Flashcard & Quiz Engine",
+     "status": "BARU",
+     "modul": "knowledge_twin/study.py (flashcard/SM-2)"
+    },
+    {
+     "no": 8,
+     "teknik": "Cross-Document Contradiction & Gap Auditor",
+     "status": "BARU",
+     "modul": "knowledge_twin/audit.py (kontradiksi)"
+    },
+    {
+     "no": 9,
+     "teknik": "Zero-Knowledge Local Encryption Vault",
+     "status": "BARU",
+     "modul": "knowledge_twin/audit.py (EncryptionVault)"
+    },
+    {
+     "no": 10,
+     "teknik": "Context-Aware Daily Briefing & Triage Compiler",
+     "status": "BARU",
+     "modul": "knowledge_twin/audit.py (briefing harian)"
+    },
+    {
+     "no": 11,
+     "teknik": "Automated Zettelkasten Backlink & Tag Generator",
+     "status": "BARU",
+     "modul": "knowledge_twin/memory_graph.py (zettelkasten)"
+    },
+    {
+     "no": 12,
+     "teknik": "Conversational Study-Guide & Mind-Map Generator",
+     "status": "BARU",
+     "modul": "knowledge_twin/study.py (study guide/mindmap)"
+    },
+    {
+     "no": 13,
+     "teknik": "Incremental File-System Watcher Indexing",
+     "status": "BARU",
+     "modul": "knowledge_twin/audit.py (FS watcher index)"
+    },
+    {
+     "no": 14,
+     "teknik": "Person & Relationship CRM Memory Graph",
+     "status": "BARU",
+     "modul": "knowledge_twin/memory_graph.py (CRM graph)"
+    },
+    {
+     "no": 15,
+     "teknik": "Multi-Persona Audio Briefing Modes",
+     "status": "BARU",
+     "modul": "knowledge_twin/podcast.py (persona modes)"
+    }
+   ]
+  },
+  "14": {
+   "judul": "Interactive Generative UI & Live Artifact Canvas",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Hot-Reloading Sandboxed React/HTML Canvas",
+     "status": "BARU",
+     "modul": "generative_ui/canvas.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Bidirectional UI-to-Agent State Binding",
+     "status": "BARU",
+     "modul": "generative_ui/binding.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Inline Diff & Targeted Section Revision",
+     "status": "BARU",
+     "modul": "generative_ui/revision.py (diff)"
+    },
+    {
+     "no": 4,
+     "teknik": "Live Data-Bound Dashboard Synthesis",
+     "status": "BARU",
+     "modul": "generative_ui/dashboards.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Interactive Diagram & Flowchart Code Rendering",
+     "status": "BARU",
+     "modul": "generative_ui/diagrams.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Client-Side WebAssembly (Pyodide) Execution",
+     "status": "BARU",
+     "modul": "generative_ui/runtime.py (pyodide)"
+    },
+    {
+     "no": 7,
+     "teknik": "Multi-Version Artifact Branching & Comparison",
+     "status": "BARU",
+     "modul": "generative_ui/revision.py (versioning)"
+    },
+    {
+     "no": 8,
+     "teknik": "One-Click Standalone Export Bundler",
+     "status": "BARU",
+     "modul": "generative_ui/canvas.py (export bundler)"
+    },
+    {
+     "no": 9,
+     "teknik": "Schema-Driven Dynamic Form Generator",
+     "status": "BARU",
+     "modul": "generative_ui/runtime.py (form)"
+    },
+    {
+     "no": 10,
+     "teknik": "Visual DOM Element Inspector for User Feedback",
+     "status": "BARU",
+     "modul": "generative_ui/binding.py (inspector)"
+    },
+    {
+     "no": 11,
+     "teknik": "Live 3D WebGL / Three.js Viewport Embed",
+     "status": "BARU",
+     "modul": "generative_ui/diagrams.py (three.js)"
+    },
+    {
+     "no": 12,
+     "teknik": "Collaborative Rich-Text & Markdown Block Editor",
+     "status": "BARU",
+     "modul": "generative_ui/revision.py (block editor)"
+    },
+    {
+     "no": 13,
+     "teknik": "Interactive Math & Equation Sandbox (KaTeX + GeoGebra/Desmos)",
+     "status": "BARU",
+     "modul": "generative_ui/dashboards.py (math sandbox)"
+    },
+    {
+     "no": 14,
+     "teknik": "Console Error & Runtime Log Auto-Capture",
+     "status": "BARU",
+     "modul": "generative_ui/runtime.py (console capture)"
+    },
+    {
+     "no": 15,
+     "teknik": "Responsive Mobile/Desktop Viewport Switcher",
+     "status": "BARU",
+     "modul": "generative_ui/canvas.py (viewport switcher)"
+    }
+   ]
+  },
+  "15": {
+   "judul": "Real-World Web Commerce, API Integration & Physical IoT Bridge",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "OpenAPI / Swagger Auto-Connector Synthesis",
+     "status": "BARU",
+     "modul": "commerce_iot/openapi_connector.py"
+    },
+    {
+     "no": 2,
+     "teknik": "OAuth2 & Encrypted Credential Vault Proxy",
+     "status": "BARU",
+     "modul": "commerce_iot/credential_vault.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Human-Signed Transaction & Checkout Escrow",
+     "status": "BARU",
+     "modul": "commerce_iot/escrow.py"
+    },
+    {
+     "no": 4,
+     "teknik": "MQTT & Home Assistant Hardware Bridge",
+     "status": "BARU",
+     "modul": "commerce_iot/iot_bridge.py (MQTT)"
+    },
+    {
+     "no": 5,
+     "teknik": "Serial / USB / GPIO Embedded Device Interface",
+     "status": "BARU",
+     "modul": "commerce_iot/iot_bridge.py (serial)"
+    },
+    {
+     "no": 6,
+     "teknik": "Webhook & Cron-Scheduled Event Automations",
+     "status": "BARU",
+     "modul": "commerce_iot/automations.py (webhook/cron)"
+    },
+    {
+     "no": 7,
+     "teknik": "Stealth Anti-Bot Browser Session Persistence",
+     "status": "BARU",
+     "modul": "commerce_iot/web_ops.py (session persist)"
+    },
+    {
+     "no": 8,
+     "teknik": "Structured Web-Table & Price-Tracker Scraper",
+     "status": "BARU",
+     "modul": "commerce_iot/web_ops.py (price tracker)"
+    },
+    {
+     "no": 9,
+     "teknik": "Automated Document & Spreadsheet Office Pipeline",
+     "status": "BARU",
+     "modul": "commerce_iot/office_docs.py"
+    },
+    {
+     "no": 10,
+     "teknik": "Cryptographic Action Receipt & Compliance Log",
+     "status": "BARU",
+     "modul": "commerce_iot/audit.py (receipt)"
+    },
+    {
+     "no": 11,
+     "teknik": "GraphQL Introspection Query Builder",
+     "status": "BARU",
+     "modul": "commerce_iot/api_tools.py (GraphQL)"
+    },
+    {
+     "no": 12,
+     "teknik": "Local Network Device Discovery (mDNS / UPnP / Nmap)",
+     "status": "BARU",
+     "modul": "commerce_iot/api_tools.py (mDNS/UPnP)"
+    },
+    {
+     "no": 13,
+     "teknik": "Automated Invoice, Receipt & OCR Accounting Parser",
+     "status": "BARU",
+     "modul": "commerce_iot/api_tools.py (invoice OCR)"
+    },
+    {
+     "no": 14,
+     "teknik": "Multi-Channel Notification Escalation Router",
+     "status": "BARU",
+     "modul": "commerce_iot/automations.py (escalation)"
+    },
+    {
+     "no": 15,
+     "teknik": "Rate-Polite Distributed Web Crawler with Sitemap Parsing",
+     "status": "BARU",
+     "modul": "commerce_iot/web_ops.py (polite crawler)"
+    }
+   ]
+  },
+  "16": {
+   "judul": "Autonomous Game Design, Procedural Worlds & NPC Simulation",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Headless Godot / Unity CLI Build & Test Runner",
+     "status": "BARU",
+     "modul": "game_design/engine_cli.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Procedural Level & Dungeon Grammar Generation",
+     "status": "BARU",
+     "modul": "game_design/procgen.py (WFC/L-system)"
+    },
+    {
+     "no": 3,
+     "teknik": "Memory-Driven Autonomous NPC Behavior Trees",
+     "status": "BARU",
+     "modul": "game_design/npc.py (behavior tree)"
+    },
+    {
+     "no": 4,
+     "teknik": "Automated Playtesting & Balance Simulation Bot",
+     "status": "BARU",
+     "modul": "game_design/playtest.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Shader & Procedural Material Code Synthesis (GLSL/HLSL)",
+     "status": "BARU",
+     "modul": "game_design/shaders.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Dynamic Narrative & Branching Dialogue Graph",
+     "status": "BARU",
+     "modul": "game_design/npc.py (dialogue graph)"
+    },
+    {
+     "no": 7,
+     "teknik": "2D Sprite-Sheet & Tileset Grid Slicer/Generator",
+     "status": "BARU",
+     "modul": "game_design/assets.py (spritesheet)"
+    },
+    {
+     "no": 8,
+     "teknik": "Physics Ragdoll & Collision Hitbox Auto-Fitting",
+     "status": "BARU",
+     "modul": "game_design/assets.py (hitbox/ragdoll)"
+    },
+    {
+     "no": 9,
+     "teknik": "Adaptive Difficulty & Telemetry Pacing Engine",
+     "status": "BARU",
+     "modul": "game_design/systems.py (adaptive difficulty)"
+    },
+    {
+     "no": 10,
+     "teknik": "Procedural Soundscape & Adaptive Music Stem Mixer",
+     "status": "BARU",
+     "modul": "game_design/systems.py (adaptive music)"
+    },
+    {
+     "no": 11,
+     "teknik": "NavMesh & Pathfinding Bottleneck Analyzer",
+     "status": "BARU",
+     "modul": "game_design/systems.py (navmesh)"
+    },
+    {
+     "no": 12,
+     "teknik": "Automated Localization & Cultural String Extractor",
+     "status": "BARU",
+     "modul": "game_design/localization.py"
+    },
+    {
+     "no": 13,
+     "teknik": "Economy & Loot-Drop Monte Carlo Balancer",
+     "status": "BARU",
+     "modul": "game_design/systems.py (economy Monte Carlo)"
+    },
+    {
+     "no": 14,
+     "teknik": "Voxel & Heightmap Terrain Sculpting Scripts",
+     "status": "BARU",
+     "modul": "game_design/procgen.py (terrain noise)"
+    },
+    {
+     "no": 15,
+     "teknik": "Automated Trailer & Gameplay Highlight Recorder",
+     "status": "BARU",
+     "modul": "game_design/playtest.py (highlight)"
+    }
+   ]
+  },
+  "17": {
+   "judul": "Mathematical Theorem Proving, Symbolic Computation & Formal Logic",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Lean 4 / Coq Formal Proof Assistant Integration",
+     "status": "BARU",
+     "modul": "formal_math/proof_assistants.py (Lean/Coq)"
+    },
+    {
+     "no": 2,
+     "teknik": "SymPy Symbolic Algebra & Calculus Engine",
+     "status": "BARU",
+     "modul": "formal_math/solvers.py (SymPy + murni)"
+    },
+    {
+     "no": 3,
+     "teknik": "Z3 SMT Constraint & Satisfiability Solver",
+     "status": "BARU",
+     "modul": "formal_math/solvers.py (Z3 + brute-force)"
+    },
+    {
+     "no": 4,
+     "teknik": "Neuro-Symbolic Autoformalization Pipeline",
+     "status": "BARU",
+     "modul": "formal_math/autoformalize.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Automated Counterexample Search & Falsification",
+     "status": "BARU",
+     "modul": "formal_math/counterexample.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Geometric Construction & Synthetic Diagram Solver",
+     "status": "BARU",
+     "modul": "formal_math/geometry.py"
+    },
+    {
+     "no": 7,
+     "teknik": "Numerical Precision & Arbitrary-Precision Arithmetic (mpmath)",
+     "status": "BARU",
+     "modul": "formal_math/solvers.py (mpmath/Decimal)"
+    },
+    {
+     "no": 8,
+     "teknik": "Linear & Mixed-Integer Optimization Modeling (OR-Tools/SciPy)",
+     "status": "BARU",
+     "modul": "formal_math/solvers.py (simplex murni)"
+    },
+    {
+     "no": 9,
+     "teknik": "Step-by-Step LaTeX Derivation & Dimensional Analysis",
+     "status": "BARU",
+     "modul": "formal_math/derivations.py (dimensi)"
+    },
+    {
+     "no": 10,
+     "teknik": "Monte Carlo Stochastic Simulation Engine",
+     "status": "BARU",
+     "modul": "formal_math/montecarlo.py"
+    },
+    {
+     "no": 11,
+     "teknik": "Graph Theory & Network Topology Analyzer (NetworkX)",
+     "status": "BARU",
+     "modul": "formal_math/graphs.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Symbolic Regression & Equation Discovery (PySR)",
+     "status": "BARU",
+     "modul": "formal_math/regression.py (GP)"
+    },
+    {
+     "no": 13,
+     "teknik": "Automated Proof-Tree Pruning & Lemma Caching",
+     "status": "BARU",
+     "modul": "formal_math/cache_proofs.py"
+    },
+    {
+     "no": 14,
+     "teknik": "Differential Equation Phase-Portrait Visualizer",
+     "status": "BARU",
+     "modul": "formal_math/phase_portrait.py"
+    },
+    {
+     "no": 15,
+     "teknik": "Cryptographic & Number-Theoretic Verification Suite",
+     "status": "BARU",
+     "modul": "formal_math/counterexample.py (teori bilangan)"
+    }
+   ]
+  },
+  "18": {
+   "judul": "Scientific Discovery, Bioinformatics & Molecular Simulation",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "RDKit Cheminformatics & SMILES Molecular Manipulation",
+     "status": "BARU",
+     "modul": "sci_discovery/chem.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Biopython Sequence Alignment & Genomic Parser",
+     "status": "BARU",
+     "modul": "sci_discovery/bio.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Protein Structure Viewer & Contact-Map Analyzer",
+     "status": "BARU",
+     "modul": "sci_discovery/protein.py"
+    },
+    {
+     "no": 4,
+     "teknik": "PubMed / bioRxiv Automated Literature Hypothesis Miner",
+     "status": "BARU",
+     "modul": "sci_discovery/literature.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Molecular Docking & Binding Affinity Estimator (AutoDock Vina CLI)",
+     "status": "BARU",
+     "modul": "sci_discovery/docking.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Automated Lab Protocol & Wet-Lab SOP Generator",
+     "status": "BARU",
+     "modul": "sci_discovery/lab.py (protokol)"
+    },
+    {
+     "no": 7,
+     "teknik": "Chemical Safety & SDS Hazard Compliance Checker",
+     "status": "BARU",
+     "modul": "sci_discovery/lab.py (SDS)"
+    },
+    {
+     "no": 8,
+     "teknik": "Epidemiological & Compartment Differential Modeling (SIR/SEIR)",
+     "status": "BARU",
+     "modul": "sci_discovery/models.py (SIR/SEIR)"
+    },
+    {
+     "no": 9,
+     "teknik": "Spectroscopy & Chromatography Peak Analyzer",
+     "status": "BARU",
+     "modul": "sci_discovery/spectroscopy.py"
+    },
+    {
+     "no": 10,
+     "teknik": "Automated Experimental Design (DoE) & Factorial Matrix",
+     "status": "BARU",
+     "modul": "sci_discovery/doe.py"
+    },
+    {
+     "no": 11,
+     "teknik": "Materials Science Crystal Structure Inspector (Pymatgen)",
+     "status": "BARU",
+     "modul": "sci_discovery/materials.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Clinical Trial & Meta-Analysis Forest-Plot Synthesizer",
+     "status": "BARU",
+     "modul": "sci_discovery/meta_analysis.py"
+    },
+    {
+     "no": 13,
+     "teknik": "Gene Ontology & Pathway Enrichment Mapper",
+     "status": "BARU",
+     "modul": "sci_discovery/pathways.py"
+    },
+    {
+     "no": 14,
+     "teknik": "Hypothesis Tournament & Peer-Review Simulator",
+     "status": "BARU",
+     "modul": "sci_discovery/peer_review.py"
+    },
+    {
+     "no": 15,
+     "teknik": "Reproducible Jupyter / Quarto Scientific Notebook Packager",
+     "status": "BARU",
+     "modul": "sci_discovery/notebooks.py"
+    }
+   ]
+  },
+  "19": {
+   "judul": "Hyper-Personalized Adaptive Tutor & Skill Mastery Coach",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Bayesian Knowledge Tracing (BKT) Mastery Graph",
+     "status": "BARU",
+     "modul": "adaptive_tutor/bkt.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Socratic Guided-Discovery Questioning Mode",
+     "status": "BARU",
+     "modul": "adaptive_tutor/socratic.py"
+    },
+    {
+     "no": 3,
+     "teknik": "Dynamic Zone-of-Proximal-Development Calibration",
+     "status": "BARU",
+     "modul": "adaptive_tutor/zpd.py"
+    },
+    {
+     "no": 4,
+     "teknik": "Misconception Diagnosis & Targeted Remediation",
+     "status": "BARU",
+     "modul": "adaptive_tutor/misconceptions.py"
+    },
+    {
+     "no": 5,
+     "teknik": "Multi-Modal Concept Analogy & Mental-Model Builder",
+     "status": "BARU",
+     "modul": "adaptive_tutor/analogies.py"
+    },
+    {
+     "no": 6,
+     "teknik": "Feynman-Technique Teach-Back Evaluator",
+     "status": "BARU",
+     "modul": "adaptive_tutor/feynman.py"
+    },
+    {
+     "no": 7,
+     "teknik": "Interactive Coding & Math Sandbox Exercises",
+     "status": "BARU",
+     "modul": "adaptive_tutor/exercises.py"
+    },
+    {
+     "no": 8,
+     "teknik": "Spaced-Repetition Retention Scheduler (FSRS Algorithm)",
+     "status": "BARU",
+     "modul": "adaptive_tutor/fsrs.py"
+    },
+    {
+     "no": 9,
+     "teknik": "Roleplay Scenario & Language Immersion Simulator",
+     "status": "BARU",
+     "modul": "adaptive_tutor/roleplay.py"
+    },
+    {
+     "no": 10,
+     "teknik": "Personalized Curriculum & Milestone Roadmap Generator",
+     "status": "BARU",
+     "modul": "adaptive_tutor/curriculum.py"
+    },
+    {
+     "no": 11,
+     "teknik": "Error-Log & Weak-Spot Drill Synthesizer",
+     "status": "BARU",
+     "modul": "adaptive_tutor/misconceptions.py (drill)"
+    },
+    {
+     "no": 12,
+     "teknik": "Cognitive Load & Pacing Monitor",
+     "status": "BARU",
+     "modul": "adaptive_tutor/pacing.py"
+    },
+    {
+     "no": 13,
+     "teknik": "Real-World Project-Based Capstone Designer",
+     "status": "BARU",
+     "modul": "adaptive_tutor/curriculum.py (capstone)"
+    },
+    {
+     "no": 14,
+     "teknik": "Cross-Domain Concept Bridging",
+     "status": "BARU",
+     "modul": "adaptive_tutor/analogies.py (bridging)"
+    },
+    {
+     "no": 15,
+     "teknik": "Learning Analytics & Skill-Tree Progress Visualizer",
+     "status": "BARU",
+     "modul": "adaptive_tutor/skill_tree.py"
+    }
+   ]
+  },
+  "20": {
+   "judul": "Edge-Cloud Hybrid Optimization, Hardware Acceleration & Self-Hosting",
+   "teknik": [
+    {
+     "no": 1,
+     "teknik": "Hybrid Edge-Cloud Task Offloading Router",
+     "status": "BARU",
+     "modul": "edge_cloud/offloader.py"
+    },
+    {
+     "no": 2,
+     "teknik": "Quantized Local Inference Engine (GGUF / EXL2 / ONNX)",
+     "status": "BARU",
+     "modul": "edge_cloud/local_engine.py (Ollama/GGUF)"
+    },
+    {
+     "no": 3,
+     "teknik": "NPU & iGPU Hardware Execution Provider Routing",
+     "status": "BARU",
+     "modul": "edge_cloud/providers.py"
+    },
+    {
+     "no": 4,
+     "teknik": "FlashAttention & PagedAttention KV-Cache Management",
+     "status": "BARU",
+     "modul": "edge_cloud/providers.py (KV-cache advisor)"
+    },
+    {
+     "no": 5,
+     "teknik": "Speculative Decoding (Draft-Target Acceleration)",
+     "status": "BARU",
+     "modul": "edge_cloud/local_engine.py (speculative decoding)"
+    },
+    {
+     "no": 6,
+     "teknik": "Dynamic Model Hot-Swapping & Memory Unloading",
+     "status": "BARU",
+     "modul": "edge_cloud/hot_swap.py"
+    },
+    {
+     "no": 7,
+     "teknik": "Batched Embedding & Reranker Microservice",
+     "status": "BARU",
+     "modul": "edge_cloud/embed_batch.py"
+    },
+    {
+     "no": 8,
+     "teknik": "Local Vector & Relational Unified Engine (SQLite-VSS / LanceDB)",
+     "status": "BARU",
+     "modul": "edge_cloud/vector_store.py (SQLite-VSS)"
+    },
+    {
+     "no": 9,
+     "teknik": "Zero-Copy Shared Memory IPC Between Agents",
+     "status": "BARU",
+     "modul": "edge_cloud/shm_ipc.py"
+    },
+    {
+     "no": 10,
+     "teknik": "Thermal & Battery-Aware Compute Throttling",
+     "status": "BARU",
+     "modul": "edge_cloud/power.py (thermal/battery)"
+    },
+    {
+     "no": 11,
+     "teknik": "Offline-First Progressive Sync Queue",
+     "status": "BARU",
+     "modul": "edge_cloud/sync_queue.py"
+    },
+    {
+     "no": 12,
+     "teknik": "Lightweight Container & Process Supervisor (Systemd / PM2)",
+     "status": "BARU",
+     "modul": "edge_cloud/supervisor.py"
+    },
+    {
+     "no": 13,
+     "teknik": "Network Compression & Binary Serialization (Protobuf/MsgPack)",
+     "status": "BARU",
+     "modul": "edge_cloud/wire.py (codec biner)"
+    },
+    {
+     "no": 14,
+     "teknik": "Multi-Account NIM Endpoint Health & Latency Prober",
+     "status": "BARU",
+     "modul": "edge_cloud/prober.py"
+    },
+    {
+     "no": 15,
+     "teknik": "One-Command Declarative Environment Replicator",
+     "status": "BARU",
+     "modul": "edge_cloud/replicator.py"
+    }
+   ]
+  }
+ },
+ "ringkasan": {
+  "total": 310,
+  "tercakup": 310,
+  "hitung": {
+   "BARU": 224,
+   "BARU*": 16,
+   "LAMA": 67,
+   "LAMA+": 3
+  }
+ }
+}

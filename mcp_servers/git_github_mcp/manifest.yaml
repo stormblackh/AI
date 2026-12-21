@@ -1,0 +1,26 @@
+name: git_github_mcp
+version: "1.0.0"
+description: "GitHub/GitLab API integration for issues, PRs, repos, actions, and releases"
+capabilities:
+  - github_issues
+  - github_prs
+  - github_repos
+  - github_actions
+  - github_releases
+transport: stdio
+command:
+  - python
+  - git_github_mcp.py
+env:
+  GITHUB_TOKEN: ""  # Required: GitHub personal access token or use 'gh auth login'
+health_check: "/health"
+rate_limit:
+  requests: 5000
+  window: 3600
+metadata:
+  host: "127.0.0.1"
+  port: 8030
+  api_base: "https://api.github.com"
+  supports_github_cli: true
+  max_retries: 3
+  base_delay: 1.0

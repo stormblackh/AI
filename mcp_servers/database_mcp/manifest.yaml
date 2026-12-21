@@ -1,0 +1,55 @@
+name: database_mcp
+version: "1.0.0"
+description: "Unified database operations (PostgreSQL, MySQL, SQLite, Supabase) with connection pooling and transactions"
+capabilities:
+  - db_query
+  - db_schema
+  - db_transaction
+  - postgres
+  - mysql
+  - sqlite
+  - supabase
+transport: stdio
+command:
+  - python
+  - database_mcp.py
+env:
+  # Database connection strings can be passed via env: prefix
+  # e.g., "env:DATABASE_URL"
+  DATABASE_URL: ""
+  MYSQL_URL: ""
+  SQLITE_PATH: ""
+  SUPABASE_URL: ""
+health_check: "/health"
+rate_limit:
+  requests: 100
+  window: 60
+metadata:
+  host: "127.0.0.1"
+  port: 8012
+  engines:
+    - name: postgres
+      driver: psycopg
+      pool_max_size: 10
+      supports_ssl: true
+      supports_transactions: true
+    - name: mysql
+      driver: aiomysql
+      pool_max_size: 10
+      supports_ssl: true
+      supports_transactions: true
+    - name: sqlite
+      driver: aiosqlite
+      pool_max_size: 1
+      supports_ssl: false
+      supports_transactions: true
+    - name: supabase
+      driver: psycopg (PostgreSQL protocol)
+      pool_max_size: 10
+      supports_ssl: true
+      supports_transactions: true
+  pool_config:
+    min_size: 1
+    max_size: 10
+    timeout: 30
+    command_timeout: 60

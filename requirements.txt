@@ -1,0 +1,82 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+trimesh>=4.5
+numpy>=2.0
+scipy>=1.13
+pillow>=10.0
+opencv-python>=4.10
+jinja2>=3.1
+requests>=2.32
+pyyaml>=6.0
+jsonschema>=4.22
+manifold3d>=2.2
+pymysql>=1.1
+psycopg[binary]>=3.1
+pymongo>=4.8
+matplotlib>=3.8
+fast-simplification>=0.1
+# --- N-AI 3D v6: backend neural hosted/lokal ---
+gradio_client>=1.3        # HF Spaces: TRELLIS.2 / Hunyuan3D-2.1 (ringan, tanpa torch)
+# TripoSR lokal (tripo_sr) pakai venv TERPISAH via ./setup_triposr.sh
+#   (torch CPU, timm, einops, omegaconf, transformers==4.46.3, scikit-image)
+
+# --- Phase 10: Long-Term Memory & State Management ---
+sentence-transformers>=3.0    # Embeddings for semantic search
+simhash>=1.0                  # Near-duplicate detection (optional)
+
+# --- Phase 14: Data Engineering & Context Hygiene ---
+tiktoken>=0.7                 # Token counting
+datasketch>=1.6               # MinHash/LSH deduplication
+transformers>=4.46            # Tokenizers, chat templates, vocab expansion
+
+# --- Phase 13: Security & Red-Teaming ---
+# onnxruntime>=1.18             # ONNX Runtime for Prompt Guard / Ensemble (not on Python 3.15 yet)
+# garak>=0.10                  # LLM vulnerability scanner (optional, install separately)
+# pyrit>=1.0                   # Python Risk Identification Toolkit (optional, install separately)
+# docker>=7.0                  # Docker sandbox support (optional)
+
+# --- Phase 20: Agent Protocols ---
+playwright>=1.40                # Browser automation untuk swarm_web visual
+openai>=1.35                    # OpenAI Swarm / Responses API
+opentelemetry-api>=1.22         # OTEL API
+opentelemetry-sdk>=1.22         # OTEL SDK
+opentelemetry-exporter-otlp>=1.22  # OTLP exporter
+opentelemetry-exporter-jaeger>=1.22  # Jaeger exporter
+opentelemetry-exporter-zipkin>=1.22  # Zipkin exporter
+wasmtime>=19.0                  # WASI runtime (wasmtime)
+wasmer>=4.0                     # WASI runtime (wasmer, alternative)
+
+# --- v11 RENCANA UPGRADE (opsional; semua modul punya jalur murni stdlib) ---
+# Audio/video
+# faster-whisper>=1.0        # transkripsi diarized (av_intelligence)
+# librosa>=0.10              # prosodi lanjutan (av_intelligence)
+# opencv-python>=4.10        # optical flow cepat (sudah ada di atas)
+# Creative studio
+# (ComfyUI/Blender/ffmpeg adalah BINER eksternal, bukan pip)
+# Commerce/IoT
+# paho-mqtt>=2.0             # MQTT penuh (iot_bridge punya klient mini murni)
+# pyserial>=3.5              # serial/USB (framing murni tetap jalan)
+# openpyxl>=3.1              # office pipeline xlsx
+# python-docx>=1.1           # office pipeline docx
+# python-pptx>=0.6           # office pipeline pptx
+# cryptography>=42.0         # vault enkripsi + tanda tangan (fallback hmac murni)
+# Riset & data science
+# duckdb>=1.0                # out-of-core cepat (chunked murni tetap jalan)
+# polars>=1.0                # out-of-core cepat
+# scipy>=1.13                # cross-check uji statistik
+# Matematika formal
+# sympy>=1.12                # aljabar simbolik penuh
+# z3-solver>=4.13            # SMT solver penuh
+# mpmath>=1.3                # presisi tinggi (Decimal murni tetap jalan)
+# networkx>=3.3              # graf lengkap
+# Sains
+# rdkit>=2024.3              # kimia penuh
+# biopython>=1.83            # bio penuh
+# pymatgen>=2024.5           # material penuh
+# Edge
+# msgpack>=1.0               # wire alternatif (codec Swire murni tetap jalan)
+# Workflows (kini di-guard, opsional)
+# GitPython>=3.1
+# alembic>=1.13
+# matrix-nio>=0.25

@@ -1,0 +1,593 @@
+# MCP Configuration Schema
+# This file defines all MCP servers, routing rules, clients, and gateway settings.
+
+# =============================================================================
+# SERVER DEFINITIONS
+# =============================================================================
+servers:
+  # Example: swarm_shell server (built-in)
+  - name: swarm_shell
+    version: "1.0.0"
+    description: "Core shell, file, git, db, http, deploy, cron, watch tools + v10 agent-parity (web visual, artifacts, jobs, hooks, plan, checkpoint, memory, rules, diagnostics, codebase, dev_loop, review, verify, learn, features)"
+    capabilities:
+      - shell
+      - write
+      - read
+      - edit
+      - websearch
+      - http
+      - git
+      - db_query
+      - db_schema
+      - deploy
+      - cron
+      - watch
+      - status
+      # v10 agent parity (swarm_agent_tools.py)
+      - web_visual        # swarm_web: browser visual ala Copilot/Antigravity
+      - artifacts         # swarm_artifact: deliverable + komentar
+      - jobs              # swarm_jobs: background agents + inbox
+      - hooks             # swarm_hooks: automasi deterministik per event
+      - plan              # swarm_plan: plan mode persisten
+      - checkpoint        # swarm_checkpoint: snapshot/undo
+      - memory            # swarm_memory: memori jangka panjang
+      - rules             # swarm_rules: konteks berevolusi (ACE)
+      - diagnostics       # swarm_diagnostics: LSP-style errors
+      - codebase          # swarm_codebase: search agentic + repomap
+      - dev_loop          # swarm_dev_loop: auto-correct loop
+      - review            # swarm_review: BugBot-style review
+      - verify            # swarm_verify: bukti kerja
+      - learn             # swarm_learn: knowledge base self-improving
+      - features          # swarm_features: sakler runtime (3D off)
+    transport: stdio
+    command:
+      - python
+      - -m
+      - swarm_mcp
+    env:
+      SWARM_DIR: "/mnt/DATA/sendiri/Making-Ai/AI-swarm"
+      SWARM_ROUTER_URL: "http://127.0.0.1:8100"
+    health_check: "/health"
+    rate_limit:
+      requests: 100
+      window: 60
+    metadata:
+      host: "127.0.0.1"
+      port: 8001
+
+  # 3D server — SEDANG DIMATIKAN (kebijakan pemilik, cari ide dulu).
+  # Nyalakan via swarm_features {action:'set', name:'3d', enabled:true} atau
+  # hapus "enabled: false" + set SWARM_DISABLE_3D=0. Visual (swarm_web) TETAP AKTIF.
+  - name: swarm_3d
+    enabled: false
+    version: "1.0.0"
+    description: "3D model generation and rendering (DISABLED sementara oleh pemilik)"
+    capabilities:
+      - image_gen
+      - vision
+      - ai_3d_pipeline
+      - mesh
+      - blender
+      - render3d
+    transport: stdio
+    command:
+      - python
+      - -m
+      - swarm_extra_tools
+    env:
+      SWARM_DIR: "/mnt/DATA/sendiri/Making-Ai/AI-swarm"
+    health_check: "/health"
+    rate_limit:
+      requests: 20
+      window: 60
+    metadata:
+      host: "127.0.0.1"
+      port: 8002
+
+  # Example: kaggle_gpu server (heavy 3D)
+  - name: kaggle_gpu
+    version: "1.0.0"
+    description: "Kaggle GPU for TripoSR/TRELLIS 3D generation"
+    capabilities:
+      - kaggle_3d
+    transport: http
+    command: []  # Externally managed
+    env: {}
+    health_check: "/health"
+    rate_limit:
+      requests: 5
+      window: 300
+    metadata:
+      host: "127.0.0.1"
+      port: 8003
+
+  # Example: custom_tools server
+  - name: custom_tools
+    version: "1.0.0"
+    description: "Custom project-specific tools"
+    capabilities:
+      - custom_tool_1
+      - custom_tool_2
+    transport: stdio
+    command:
+      - python
+      - -m
+      - my_custom_mcp
+    env:
+      CUSTOM_ENV: "value"
+    health_check: "/health"
+    rate_limit:
+      requests: 50
+      window: 60
+    metadata:
+      host: "127.0.0.1"
+      port: 8004
+
+  # swarm-mcp - Unified AI-Swarm MCP Server (all capabilities)
+  - name: swarm-mcp
+    version: "1.0.0"
+    description: "AI-Swarm MCP Server - exposes all swarm tools via MCP protocol (status, web, image, 3D, shell, files, artifacts, memory, plans, jobs, skills, http, db, git, verify, review)"
+    capabilities:
+      - swarm_status
+      - swarm_features
+      - swarm_web_open
+      - swarm_web_click
+      - swarm_web_type
+      - swarm_web_extract
+      - swarm_web_screenshot
+      - swarm_websearch
+      - swarm_image_gen
+      - swarm_vision
+      - swarm_image_proc
+      - swarm_3d_gen
+      - swarm_3d_make
+      - swarm_3d_status
+      - swarm_render3d
+      - swarm_nai_3d
+      - swarm_shell
+      - swarm_read_file
+      - swarm_write_file
+      - swarm_edit_file
+      - swarm_codebase
+      - swarm_diagnostics
+      - swarm_dev_loop
+      - swarm_artifact_create
+      - swarm_artifact_list
+      - swarm_artifact_read
+      - swarm_memory
+      - swarm_learn
+      - swarm_plan
+      - swarm_jobs
+      - swarm_skill
+      - swarm_http
+      - swarm_db_query
+      - swarm_db_schema
+      - swarm_git
+      - swarm_verify
+      - swarm_review
+    transport: stdio
+    command:
+      - python
+      - .kilo/skill/my-mcp/server.py
+    env:
+      SWARM_DIR: "/mnt/DATA/sendiri/Making-Ai/AI-swarm"
+      PYTHONPATH: "/mnt/DATA/sendiri/Making-Ai/AI-swarm"
+    health_check: "/health"
+    rate_limit:
+      requests: 200
+      window: 60
+    metadata:
+      host: "127.0.0.1"
+      port: 8005
+
+
+# =============================================================================
+# ROUTING RULES
+# =============================================================================
+# Maps capabilities to servers with optional fallback
+routes:
+  # Shell tools -> swarm_shell
+  - capability: shell
+    server_name: swarm_shell
+    weight: 1
+    fallback: null
+
+  - capability: write
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: read
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: edit
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: websearch
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: http
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: git
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: db_query
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: db_schema
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: deploy
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: cron
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: watch
+    server_name: swarm_shell
+    weight: 1
+
+  - capability: status
+    server_name: swarm_shell
+    weight: 1
+
+  # 3D tools -> swarm_3d
+  - capability: image_gen
+    server_name: swarm_3d
+    weight: 1
+    fallback: swarm_shell
+
+  - capability: vision
+    server_name: swarm_3d
+    weight: 1
+    fallback: swarm_shell
+
+  - capability: ai_3d_pipeline
+    server_name: swarm_3d
+    weight: 1
+
+  - capability: mesh
+    server_name: swarm_3d
+    weight: 1
+
+  - capability: blender
+    server_name: swarm_3d
+    weight: 1
+
+  - capability: render3d
+    server_name: swarm_3d
+    weight: 1
+
+  # Heavy 3D -> kaggle_gpu
+  - capability: kaggle_3d
+    server_name: kaggle_gpu
+    weight: 1
+    fallback: swarm_3d
+
+  # Custom tools
+  - capability: custom_tool_1
+    server_name: custom_tools
+    weight: 1
+
+  - capability: custom_tool_2
+    server_name: custom_tools
+    weight: 1
+
+  # swarm-mcp routes (all swarm capabilities)
+  - capability: swarm_status
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_features
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_web_open
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_web_click
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_web_type
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_web_extract
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_web_screenshot
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_websearch
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_image_gen
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_vision
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_image_proc
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_3d_gen
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_3d_make
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_3d_status
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_render3d
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_nai_3d
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_shell
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_read_file
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_write_file
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_edit_file
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_codebase
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_diagnostics
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_dev_loop
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_artifact_create
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_artifact_list
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_artifact_read
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_memory
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_learn
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_plan
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_jobs
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_skill
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_http
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_db_query
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_db_schema
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_git
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_verify
+    server_name: swarm-mcp
+    weight: 1
+
+  - capability: swarm_review
+    server_name: swarm-mcp
+    weight: 1
+
+
+# =============================================================================
+# CLIENT CONFIGURATION (Auth & Rate Limiting)
+# =============================================================================
+clients:
+  # Default client for local development
+  - client_id: "local-dev"
+    api_key: "sk-local-dev-change-in-production"
+    rate_limit:
+      requests: 1000
+      window: 60
+    allowed_capabilities: []  # Empty = all capabilities allowed
+    jwt_secret: "dev-secret-change-in-production"
+
+  # Production client example
+  - client_id: "production-app"
+    api_key: "sk-prod-xxxxxxxxxxxxxxxx"
+    rate_limit:
+      requests: 500
+      window: 60
+    allowed_capabilities:
+      - shell
+      - read
+      - write
+      - edit
+      - git
+      - http
+      - websearch
+    jwt_secret: "prod-secret-from-vault"
+
+  # Read-only client
+  - client_id: "readonly-monitor"
+    api_key: "sk-readonly-xxxxxxxxxxxx"
+    rate_limit:
+      requests: 100
+      window: 60
+    allowed_capabilities:
+      - read
+      - status
+      - db_query
+      - db_schema
+    jwt_secret: "readonly-secret"
+
+  # 3D generation client
+  - client_id: "3d-generator"
+    api_key: "sk-3d-xxxxxxxxxxxxxxxx"
+    rate_limit:
+      requests: 50
+      window: 60
+    allowed_capabilities:
+      - image_gen
+      - vision
+      - ai_3d_pipeline
+      - mesh
+      - render3d
+    jwt_secret: "3d-secret"
+
+
+# =============================================================================
+# GATEWAY SETTINGS
+# =============================================================================
+gateway:
+  host: "127.0.0.1"
+  port: 8080
+  log_dir: "logs"
+  
+  # Circuit breaker settings (per server)
+  circuit_breaker:
+    default_failure_threshold: 5
+    default_success_threshold: 2
+    default_timeout_seconds: 30
+  
+  # Request timeout
+  request_timeout_seconds: 30
+  
+  # Max request body size
+  max_request_size_mb: 10
+  
+  # Enable request/response logging
+  log_requests: true
+  
+  # Enable Prometheus metrics
+  metrics_enabled: true
+  
+  # SSE settings
+  sse_keepalive_interval_seconds: 30
+
+
+# =============================================================================
+# REGISTRY SETTINGS
+# =============================================================================
+registry:
+  servers_dir: "mcp_servers"
+  health_check_interval_seconds: 30
+  default_load_balancer: "least_loaded"  # round_robin, least_loaded, weighted
+  
+  # File watcher for hot reload
+  watch_enabled: true
+  watch_debounce_seconds: 1.0
+
+
+# =============================================================================
+# LOGGING SETTINGS
+# =============================================================================
+logging:
+  level: "INFO"
+  format: "json"
+  output: "stdout"
+  file: "logs/gateway.log"
+  max_size_mb: 100
+  backup_count: 5
+  
+  # Structured logging fields
+  include_fields:
+    - timestamp
+    - level
+    - logger
+    - message
+    - request_id
+    - client_id
+    - capability
+    - server_name
+    - duration_ms
+    - status_code
+
+
+# =============================================================================
+# TLS/SSL SETTINGS (Optional)
+# =============================================================================
+# tls:
+#   enabled: true
+#   cert_file: "certs/server.crt"
+#   key_file: "certs/server.key"
+#   ca_file: "certs/ca.crt"  # For mTLS
+
+
+# =============================================================================
+# ADVANCED: PLUGIN/MIDDLEWARE CONFIGURATION
+# =============================================================================
+# plugins:
+#   - name: "request_transformer"
+#     config:
+#       add_headers:
+#         X-Custom-Header: "value"
+#   - name: "response_cache"
+#     config:
+#       ttl_seconds: 300
+#       max_size_mb: 50
+
+
+# =============================================================================
+# ENVIRONMENT OVERRIDES
+# =============================================================================
+# These can be overridden via environment variables:
+# MCP_GATEWAY_HOST
+# MCP_GATEWAY_PORT
+# MCP_REGISTRY_SERVERS_DIR
+# MCP_CONFIG_FILE
+# MCP_LOG_LEVEL
+# MCP_LOG_DIR

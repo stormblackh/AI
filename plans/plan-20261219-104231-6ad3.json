@@ -1,0 +1,40 @@
+{
+ "id": "plan-20261219-104231-6ad3",
+ "title": "Tool verification test",
+ "notes": "",
+ "created": "2026-12-19T03:42:31Z",
+ "updated": "2026-12-19T03:44:42Z",
+ "steps": [
+  {
+   "n": 1,
+   "desc": "Test core shell/file tools",
+   "status": "done"
+  },
+  {
+   "n": 2,
+   "desc": "Test search tools (grep/glob)",
+   "status": "done"
+  },
+  {
+   "n": 3,
+   "desc": "Test swarm tools (memory/learn/verify)",
+   "status": "done"
+  },
+  {
+   "n": 4,
+   "desc": "Test web/browser tools",
+   "status": "done"
+  },
+  {
+   "n": 5,
+   "desc": "Test 3D tools status",
+   "status": "done"
+  },
+  {
+   "n": 6,
+   "desc": "Test background jobs",
+   "status": "done"
+  }
+ ],
+ "artifact_id": "20261219-104231-e756aa"
+}

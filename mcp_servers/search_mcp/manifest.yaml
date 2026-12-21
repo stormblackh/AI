@@ -1,0 +1,38 @@
+name: search_mcp
+version: "1.0.0"
+description: "Unified web search across multiple engines (Brave, Tavily, Exa, DuckDuckGo) with fallback and caching"
+capabilities:
+  - web_search
+  - brave
+  - tavily
+  - exa
+  - duckduckgo
+transport: stdio
+command:
+  - python
+  - search_mcp.py
+env:
+  BRAVE_API_KEY: ""
+  TAVILY_API_KEY: ""
+  EXA_API_KEY: ""
+health_check: "/health"
+rate_limit:
+  requests: 100
+  window: 60
+metadata:
+  host: "127.0.0.1"
+  port: 8011
+  engines:
+    - name: brave
+      api_key_env: BRAVE_API_KEY
+      rate_limit: "20/min"
+    - name: tavily
+      api_key_env: TAVILY_API_KEY
+      rate_limit: "60/min"
+    - name: exa
+      api_key_env: EXA_API_KEY
+      rate_limit: "100/min"
+    - name: duckduckgo
+      api_key_env: ""
+      rate_limit: "30/min"
+  cache_ttl_seconds: 1800

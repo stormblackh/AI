@@ -1,0 +1,20 @@
+name: google_drive
+version: "1.0.0"
+description: Google Drive file access via MCP
+transport: stdio
+command: python
+args: ["-m", "google_drive_mcp"]
+capabilities:
+  - gdrive_list
+  - gdrive_read
+  - gdrive_write
+  - gdrive_search
+  - gdrive_download
+  - gdrive_upload
+  - gdrive_mkdir
+  - gdrive_delete
+  - gdrive_share
+  - gdrive_changes
+env:
+  - GOOGLE_DRIVE_CREDENTIALS_JSON
+  - GOOGLE_DRIVE_TOKEN_JSON
