@@ -3,6 +3,10 @@
     "context_length": 524288,
     "max_output_tokens": 8192
   },
+  "poolside/laguna-xs-2.1": {
+    "context_length": 131072,
+    "max_output_tokens": 8192
+  },
   "nvidia/nemotron-3-ultra-550b-a55b": {
     "context_length": 524288,
     "max_output_tokens": 16384
