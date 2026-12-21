@@ -19,6 +19,36 @@ Upgrade v5 "N-AI" (Des 2026):
   sintetis) sampai SWARM_AUTO_CONTINUE_ROUNDS habis / cap token tercapai.
 - Default max_tokens bila klien tidak menyebutkannya (SWARM_MAX_TOKENS_DEFAULT).
 
+Upgrade v12 "TOOLCALL-SAFE" (21 Des 2026) — memperbaiki "N-AI tidak bisa
+memanggil tool / langsung berhenti saat panggil tool":
+- Keluarga alias N-AI: N_ai, N_ai_fast, nai:fast, n-ai-heavy, N_AI_CODE, ...
+  dipetakan ke role router (suffix = role apa pun). kilo.jsonc audit 2026-12-20
+  memakai "N_ai_fast" yang TIDAK dikenal router v5/v11 → semua request 404
+  → chat & tool-call langsung mati. Sekarang seluruh varian dikenali.
+- Rotasi respons kosong: HTTP 200 tanpa content/tool_calls/reasoning
+  (EMPTY200, mis. nemotron-3.5-lightning) TIDAK lagi diteruskan ke klien —
+  model diberi cooldown + kandidat berikutnya dicoba (dulu hanya request
+  bergambar yang diperiksa; akar bug 'chat/tool-call diam').
+- Rotasi error 4xx (400/422): error upstream tidak langsung mematikan chat;
+  kandidat berikutnya dicoba, error asli dikembalikan hanya bila SEMUA
+  kandidat gagal (dulu 400 pertama langsung diteruskan → Kilo mati).
+- Model hang (timeout): hanya 1 attempt per model per request + cooldown
+  panjang (SWARM_TIMEOUT_MODEL_COOLDOWN) — tidak lagi membakar 2x30 detik.
+- Stream first-chunk probe: SEBELUM stream dikommit ke klien, router menunggu
+  token bermakna pertama (maks SWARM_STREAM_PROBE_TIMEOUT). Stream kosong /
+  macet di awal → rotasi model berikutnya; klien tidak pernah 'stuck
+  thinking'. Setelah stream jalan, jeda antar-chunk dibatasi
+  SWARM_STREAM_CHUNK_TIMEOUT (bukan sisa deadline penuh).
+- Health-aware routing: skor ok/fail per model (decay half-life
+  SWARM_HEALTH_TTL, persist ke models/router_health.json) mengurutkan
+  kandidat — model yang terbukti hidup naik ke depan, model yang sering
+  hang/kosong/4xx turun ke belakang. Request yang membawa definisi tools
+  diprioritaskan ke model yang terbukti mendukung function-calling
+  (SWARM_TOOL_PIN_MODELS + pembelajaran otomatis tools_ok).
+- DEGRADED function-calling: rotasi dengan tools UTUH; hanya bila SEMUA
+  kandidat gagal dgn DEGRADED, diulang sekali tanpa tools (graceful
+  degradation; header X-Swarm-Tools-Stripped tetap ada).
+
 Kebijakan Des 2026 (verifikasi ulang):
 - NVIDIA build.nvidia.com: sistem kredit DIHAPUS — diganti rate-limit
   (default ~40 req/menit per key, rolling 60 detik, tanpa reset harian resmi).
@@ -99,6 +129,27 @@ AUTO_CONTINUE_ROUNDS = max(0, int(_env("SWARM_AUTO_CONTINUE_ROUNDS", "4")))
 AUTO_CONTINUE_MAX_TOKENS = max(1024, int(_env("SWARM_AUTO_CONTINUE_MAX_TOKENS", "32768")))
 AUTO_CONTINUE_WAIT_S = max(0.0, float(_env("SWARM_AUTO_CONTINUE_WAIT", "3")))
 MAX_TOKENS_DEFAULT = max(0, int(_env("SWARM_MAX_TOKENS_DEFAULT", "16384")))
+# ---- N-AI v12: toolcall-safe routing (anti 'langsung stop saat panggil tool') ----
+# Probe token bermakna pertama stream SEBELUM dikommit ke klien (anti stuck).
+STREAM_PROBE = _env("SWARM_STREAM_PROBE", "1") != "0"
+STREAM_PROBE_TIMEOUT_S = min(60.0, max(2.0, float(_env("SWARM_STREAM_PROBE_TIMEOUT", "20"))))
+STREAM_CHUNK_TIMEOUT_S = min(120.0, max(2.0, float(_env("SWARM_STREAM_CHUNK_TIMEOUT", "30"))))
+# Respons 200 kosong (EMPTY200) → cooldown model sepanjang ini + rotasi.
+EMPTY_MODEL_COOLDOWN_S = max(1.0, float(_env("SWARM_EMPTY_MODEL_COOLDOWN", "300")))
+# Model hang/timeout → cooldown sepanjang ini (tidak dibakar 2x per request).
+TIMEOUT_MODEL_COOLDOWN_S = max(1.0, float(_env("SWARM_TIMEOUT_MODEL_COOLDOWN", "120")))
+# Health-aware ordering: model terbukti hidup didahulukan; skor persist.
+HEALTH_ENABLED = _env("SWARM_HEALTH_ENABLED", "1") != "0"
+HEALTH_TTL_S = max(60.0, float(_env("SWARM_HEALTH_TTL", "3600")))
+HEALTH_PERSIST = _env("SWARM_HEALTH_PERSIST", "1") != "0"
+HEALTH_FILE = os.path.join(SWARM_DIR, "models", "router_health.json")
+# Model yang PASTI mendukung function-calling — didahulukan saat request
+# membawa definisi tools (audit 2026-12-20: hanya laguna yang TOOLS_OK).
+TOOL_PIN_MODELS = {x.strip().lower() for x in
+                   _env("SWARM_TOOL_PIN_MODELS", "poolside/laguna-xs-2.1").split(",") if x.strip()}
+# Blokir permanen model tertentu dari kandidat role/alias (csv id lengkap).
+EXCLUDE_MODELS = {x.strip().lower() for x in
+                  _env("SWARM_NV_EXCLUDE", _env("SWARM_EXCLUDE_MODELS", "")).split(",") if x.strip()}
 TIMEOUT_CFG = httpx.Timeout(connect=15.0, read=min(READ_TO, ATTEMPT_TIMEOUT_S),
                             write=30.0, pool=10.0)
 _limits_path = _env("SWARM_MODEL_LIMITS_FILE", os.path.join(SWARM_DIR, "model_limits.json"))
@@ -202,7 +253,134 @@ QUOTA = _build_quota_scheduler()
 MODEL_COOLDOWN: Dict[Tuple[str, str], float] = {}
 REQUEST_METRICS = {"client_requests": 0, "client_success": 0, "upstream_attempts": 0,
                    "quota_waits": 0, "quota_local_429": 0, "degraded_function": 0,
-                   "tools_stripped_fallback": 0}
+                   "tools_stripped_fallback": 0,
+                   # v12: rotasi anti-'chat diam'
+                   "empty_response_rotations": 0, "empty_stream_rotations": 0,
+                   "stream_probe_rotations": 0, "client_error_rotations": 0,
+                   "timeout_rotations": 0}
+
+# ---- N-AI v12: model health (skor ok/fail ber-decay + tools_ok) ----
+MODEL_HEALTH: Dict[Tuple[str, str], Dict[str, Any]] = {}
+_health_last_write = 0.0
+
+
+def _health_decay(value: float, dt: float) -> float:
+    """Peluruhan eksponensial (half-life HEALTH_TTL_S) — model bisa pulih."""
+    if dt <= 0 or value <= 0:
+        return value
+    return value * (0.5 ** (dt / HEALTH_TTL_S))
+
+
+def _health_load() -> None:
+    """Muat skor health dari restart sebelumnya (models/router_health.json)."""
+    if not HEALTH_PERSIST:
+        return
+    try:
+        with open(HEALTH_FILE, "r", encoding="utf-8") as handle:
+            raw = json.load(handle)
+        models = raw.get("models") if isinstance(raw, dict) else None
+        if not isinstance(models, dict):
+            return
+        now = time.time()
+        for packed, entry in models.items():
+            if not isinstance(entry, dict) or "|" not in str(packed):
+                continue
+            provider, model = str(packed).split("|", 1)
+            if provider not in PROVIDERS or not model:
+                continue
+            last_ts = float(entry.get("last_ts") or now)
+            dt = max(0.0, now - last_ts)
+            MODEL_HEALTH[(provider, model)] = {
+                "ok": _health_decay(float(entry.get("ok") or 0.0), dt),
+                "fail": _health_decay(float(entry.get("fail") or 0.0), dt),
+                "last_ts": last_ts,
+                "tools_ok": bool(entry.get("tools_ok")),
+            }
+        if MODEL_HEALTH:
+            _log("health_loaded", models=len(MODEL_HEALTH))
+    except FileNotFoundError:
+        pass
+    except Exception as exc:
+        _log("health_load_warning", error=type(exc).__name__)
+
+
+def _health_save(force: bool = False) -> None:
+    """Persist skor health (atomic, debounce 5 detik) agar belajar lintas restart."""
+    global _health_last_write
+    if not HEALTH_PERSIST:
+        return
+    now = time.time()
+    if not force and now - _health_last_write < 5.0:
+        return
+    _health_last_write = now
+    try:
+        os.makedirs(os.path.dirname(HEALTH_FILE), exist_ok=True)
+        payload = {"_hint": "Router model health (ok/fail decay + tools_ok). "
+                            "Hapus file ini atau POST /admin/health {\"reset\": true} untuk reset.",
+                   "models": {f"{provider}|{model}": {
+                       "ok": round(float(h.get("ok", 0.0)), 3),
+                       "fail": round(float(h.get("fail", 0.0)), 3),
+                       "last_ts": float(h.get("last_ts") or now),
+                       "tools_ok": bool(h.get("tools_ok"))}
+                       for (provider, model), h in MODEL_HEALTH.items()}}
+        tmp_path = HEALTH_FILE + ".tmp"
+        with open(tmp_path, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle)
+        os.replace(tmp_path, HEALTH_FILE)
+    except Exception as exc:
+        _log("health_save_warning", error=type(exc).__name__)
+
+
+def _health_event(provider: str, model: str, ok: bool,
+                  tool_call_success: bool = False) -> None:
+    """Catat hasil attempt: ok menaikkan skor, gagal menurunkan (bobot 2x)."""
+    if not HEALTH_ENABLED:
+        return
+    now = time.time()
+    h = MODEL_HEALTH.get((provider, model))
+    if h is None:
+        h = {"ok": 0.0, "fail": 0.0, "last_ts": now, "tools_ok": False}
+        MODEL_HEALTH[(provider, model)] = h
+    dt = now - float(h.get("last_ts") or now)
+    h["ok"] = min(_health_decay(float(h.get("ok", 0.0)), dt), 50.0)
+    h["fail"] = min(_health_decay(float(h.get("fail", 0.0)), dt), 50.0)
+    h["last_ts"] = now
+    if ok:
+        h["ok"] += 1.0
+        if tool_call_success:
+            h["tools_ok"] = True
+    else:
+        h["fail"] += 1.0
+    _health_save()
+
+
+def _health_score(provider: str, model: str) -> float:
+    """Skor pengurutan kandidat: positif = terbukti hidup, negatif = sering gagal."""
+    if not HEALTH_ENABLED:
+        return 0.0
+    h = MODEL_HEALTH.get((provider, model))
+    if not h:
+        return 0.0
+    dt = max(0.0, time.time() - float(h.get("last_ts") or time.time()))
+    ok = _health_decay(float(h.get("ok", 0.0)), dt)
+    fail = _health_decay(float(h.get("fail", 0.0)), dt)
+    return ok - 2.0 * fail
+
+
+def _health_snapshot(limit: int = 30) -> List[dict]:
+    rows: List[dict] = []
+    if not HEALTH_ENABLED:
+        return rows
+    for (provider, model), h in MODEL_HEALTH.items():
+        if not (h.get("ok") or h.get("fail") or h.get("tools_ok")):
+            continue
+        rows.append({"provider": provider, "model": model,
+                     "score": round(_health_score(provider, model), 2),
+                     "ok": round(float(h.get("ok", 0.0)), 2),
+                     "fail": round(float(h.get("fail", 0.0)), 2),
+                     "tools_ok": bool(h.get("tools_ok"))})
+    rows.sort(key=lambda row: row["score"])
+    return rows[:limit]
 
 
 def _limits(value: Any) -> Dict[str, Optional[int]]:
@@ -465,6 +643,8 @@ def role_candidates(provider: str, role: str, vision_only: bool = False) -> List
     for model_id in CATALOG.get(provider, set()):
         if vision_only and not _is_vision_model(model_id):
             continue
+        if model_id.lower() in EXCLUDE_MODELS:
+            continue
         low = model_id.lower()
         best = next((i for i, keyword in enumerate(ROLE_PREFS[role]) if keyword in low), None)
         scored.append((999 if best is None else best, low, model_id))
@@ -563,7 +743,7 @@ def _sse_error(message: str, code: int, error_type: str) -> bytes:
     }}).encode("utf-8") + b"\n\n")
 
 
-app = FastAPI(title="kilo-swarm dynamic router (N-AI)", version="5.0")
+app = FastAPI(title="kilo-swarm dynamic router (N-AI)", version="12.0")
 
 
 @app.middleware("http")
@@ -732,18 +912,98 @@ def _success_headers(provider: str, key: Key, model: str,
     return headers
 
 
+def _parse_nai_alias(asked: str) -> Optional[str]:
+    """Parse keluarga alias N-AI → nama role router.
+
+    Return:
+    - ""          → alias polos (N_ai / nai / n-ai) → routing pintar per-request
+    - "<role>"    → alias bersuffix role eksplisit yang dikenal
+    - None        → bukan keluarga alias N-AI (diteruskan literal)
+
+    Dikenali (case-insensitive): N_ai / nai / n-ai dan semua varian bersuffix
+    role — N_ai_fast, nai:fast, n-ai-heavy, N_AI_CODE, nai_visual, ...
+    v12: kilo.jsonc memakai "N_ai_fast" yang TIDAK dikenal router lama →
+    setiap request 404 → chat/tool-call langsung mati. Suffix yang bukan
+    role dikenal TIDAK dianggap alias (diteruskan literal).
+    """
+    low = asked.strip().lower()
+    if not low:
+        return None
+    if low in N_AI_ALIASES:
+        return ""
+    for prefix in ("n_ai", "nai", "n-ai"):
+        if low.startswith(prefix):
+            rest = low[len(prefix):].lstrip(":-_ ")
+            if not rest:
+                return ""
+            if rest in KNOWN_ROLES:
+                return rest
+            return None
+    return None
+
+
+def _payload_has_tool_calls(payload: Any) -> bool:
+    """Apakah respons upstream membawa tool_calls (untuk health tools_ok)."""
+    try:
+        choices = (payload or {}).get("choices")
+        if not isinstance(choices, list) or not choices:
+            return False
+        message = (choices[0] or {}).get("message") or {}
+        return bool(message.get("tool_calls"))
+    except Exception:
+        return False
+
+
+def _reorder_targets(targets: List[Tuple[str, str]], body: dict) -> List[Tuple[str, str]]:
+    """Urutkan kandidat v12: model tool-capable + skor kesehatan dulu.
+
+    - Request yang membawa definisi tools diprioritaskan ke model yang
+      terbukti mendukung function-calling (SWARM_TOOL_PIN_MODELS atau
+      tools_ok tercatat) — mencegah tool-call 'ditelan' model teks biasa.
+    - Skor health (ok - 2*fail, decay) menaikkan model yang terbukti hidup
+      dan menurunkan model yang sering hang/kosong/4xx ke belakang.
+    Urutan relatif role-fit dipertahankan (stable sort).
+    """
+    if not targets:
+        return targets
+    if HEALTH_ENABLED:
+        scored = [(_health_score(provider, model), idx, (provider, model))
+                  for idx, (provider, model) in enumerate(targets)]
+        scored.sort(key=lambda row: (-row[0], row[1]))
+        ordered = [target for _score, _idx, target in scored]
+    else:
+        ordered = list(targets)
+    if _body_has_tools(body):
+        def _tool_capable(target: Tuple[str, str]) -> bool:
+            health = MODEL_HEALTH.get(target)
+            return (target[1].lower() in TOOL_PIN_MODELS
+                    or bool(health and health.get("tools_ok")))
+        head = [t for t in ordered if _tool_capable(t)]
+        if head:
+            head_set = set(head)
+            ordered = head + [t for t in ordered if t not in head_set]
+    return ordered
+
+
 async def _resolve_targets(model: str, body: Optional[dict] = None) -> Tuple[List[Tuple[str, str]], str]:
     body = body or {}
     asked = model.strip()
     role = asked.lower()
     has_images = _has_image_content(body)
-    # ---- N-AI v5: alias gabungan — routing cerdas per isi request ----
-    if role in N_AI_ALIASES or role.startswith("nai:"):
-        if role.startswith("nai:"):
-            role = role[4:]
-            if role in KNOWN_ROLES:
-                return [(provider, mid) for provider in PROVIDERS
-                        for mid in role_candidates(provider, role, vision_only=has_images)], "nai-role"
+    # ---- N-AI v12: keluarga alias gabungan (N_ai, N_ai_fast, nai:fast, ...) ----
+    nai_role = _parse_nai_alias(asked)
+    if nai_role is not None:
+        if nai_role:
+            # Alias role eksplisit (nai:fast / N_ai_fast / n-ai-heavy):
+            # kandidat role tersebut; request bergambar tetap vision-aware
+            # (VLM dulu; bila tak ada VLM, kembali ke daftar role penuh).
+            cands = [(provider, mid) for provider in PROVIDERS
+                     for mid in role_candidates(provider, nai_role, vision_only=has_images)]
+            if not cands:
+                cands = [(provider, mid) for provider in PROVIDERS
+                         for mid in role_candidates(provider, nai_role)]
+            return cands, "nai-role"
+        # Alias polos (N_ai) → routing pintar per isi request.
         if has_images:
             return [(provider, mid) for provider in PROVIDERS
                     for mid in role_candidates(provider, "visual", vision_only=True)], "nai-visual"
@@ -915,8 +1175,14 @@ def _merge_usage(base: dict, extra: dict) -> dict:
     return out
 
 
-def _vision_answered_empty(payload: Any) -> bool:
-    """Model menjawab kosong untuk request bergambar -> dianggap buta gambar."""
+def _assistant_is_empty(payload: Any) -> bool:
+    """Respons 200 TANPA content/tool_calls/reasoning = tidak berguna.
+
+    Dulu pemeriksaan ini hanya berlaku untuk request bergambar (model buta
+    gambar); v12 memperluas ke SEMUA request — akar bug 'chat/tool-call
+    diam': model EMPTY200 (mis. nemotron-3.5-lightning) membalas 200 kosong
+    dan router lama meneruskannya ke klien apa adanya.
+    """
     if not isinstance(payload, dict):
         return True
     choices = payload.get("choices")
@@ -1022,24 +1288,125 @@ async def _auto_continue_nonstream(provider: str, model: str, body: dict,
     return payload
 
 
+class _SSESession:
+    """Iterator baris SSE sekali-konsumsi di atas httpx streaming response.
+
+    Dipakai BERSAMA oleh fase probe dan fase relay sehingga tidak ada byte
+    yang hilang atau terbaca dua kali (v12)."""
+
+    __slots__ = ("_iter", "buf", "ended")
+
+    def __init__(self, response: httpx.Response):
+        self._iter = response.aiter_bytes().__aiter__()
+        self.buf = b""
+        self.ended = False
+
+    async def next_line(self) -> Optional[bytes]:
+        while b"\n" not in self.buf:
+            if self.ended:
+                if self.buf:
+                    line, self.buf = self.buf, b""
+                    return line + b"\n"
+                return None
+            try:
+                raw = await self._iter.__anext__()
+            except StopAsyncIteration:
+                self.ended = True
+                continue
+            self.buf += raw
+        line, self.buf = self.buf.split(b"\n", 1)
+        return line + b"\n"
+
+
+def _sse_line_meaningful(line: bytes) -> bool:
+    """Chunk SSE 'bermakna': ada content/reasoning/tool_calls (bukan role/usage)."""
+    stripped = line.strip()
+    if not stripped.startswith(b"data:"):
+        return False
+    data = stripped[5:].strip()
+    if not data or data == b"[DONE]":
+        return False
+    try:
+        chunk = json.loads(data)
+    except Exception:
+        return False
+    if not isinstance(chunk, dict):
+        return False
+    if isinstance(chunk.get("error"), (dict, str)):
+        return False
+    choices = chunk.get("choices")
+    if not isinstance(choices, list) or not choices:
+        return False
+    choice = choices[0] if isinstance(choices[0], dict) else {}
+    delta = choice.get("delta") if isinstance(choice.get("delta"), dict) else {}
+    if delta.get("tool_calls") or choice.get("tool_calls"):
+        return True
+    content = delta.get("content")
+    if isinstance(content, str) and content.strip():
+        return True
+    if isinstance(content, list):
+        for part in content:
+            if isinstance(part, dict) and str(part.get("text") or "").strip():
+                return True
+    reasoning = delta.get("reasoning_content")
+    if isinstance(reasoning, str) and reasoning.strip():
+        return True
+    return False
+
+
+async def _probe_stream_first(session: "_SSESession", timeout_s: float,
+                              deadline: float) -> Tuple[Optional[bool], List[bytes]]:
+    """N-AI v12: tunggu token bermakna PERTAMA sebelum stream dikommit ke klien.
+
+    Return (meaningful, preread_lines):
+    - (True,  lines) → ada token/tool-call → aman dikommit (lines di-replay).
+    - (False, lines) → stream BERAKHIR tanpa isi (EMPTY200 versi SSE) → rotasi.
+    - (None,  lines) → macet menunggu token pertama ('stuck thinking') → rotasi.
+    """
+    preread: List[bytes] = []
+    budget_end = min(time.monotonic() + timeout_s, deadline)
+    while True:
+        remaining = budget_end - time.monotonic()
+        if remaining <= 0:
+            return None, preread
+        try:
+            line = await asyncio.wait_for(session.next_line(), timeout=remaining)
+        except asyncio.TimeoutError:
+            return None, preread
+        except Exception:
+            return None, preread
+        if line is None:
+            return False, preread
+        preread.append(line)
+        if _sse_line_meaningful(line):
+            return True, preread
+
+
 async def _sse_continue_relay(upstream, provider: str, model: str, body: dict,
-                             deadline: float):
+                             deadline: float, session: Optional["_SSESession"] = None,
+                             preread: Optional[List[bytes]] = None):
     """Relay SSE + auto-continue: finish_reason=length ditahan, respons disambung
-    dengan chunk sintetis, DONE diterbitkan hanya setelah benar-benar selesai."""
-    buf = b""
+    dengan chunk sintetis, DONE diterbitkan hanya setelah benar-benar selesai.
+
+    v12: menerima session SSE (iterator bersama dengan fase probe) plus
+    baris yang sudah terbaca saat probe — tidak ada byte hilang/double."""
     text_parts: List[str] = []
     has_tool_calls = False
     saw_length = False
     usage: dict = {}
     base_chunk: Optional[dict] = None
+    if session is None:
+        session = _SSESession(upstream)
+    preread = list(preread or [])
 
     async def _lines():
-        nonlocal buf
-        async for raw in upstream.aiter_bytes():
-            buf += raw
-            while b"\n" in buf:
-                line, buf = buf.split(b"\n", 1)
-                yield line + b"\n"
+        for pre in preread:
+            yield pre
+        while True:
+            line = await session.next_line()
+            if line is None:
+                break
+            yield line
 
     def _sse(obj: dict) -> bytes:
         return b"data: " + json.dumps(obj, ensure_ascii=False).encode() + b"\n\n"
@@ -1082,6 +1449,8 @@ async def _sse_continue_relay(upstream, provider: str, model: str, body: dict,
             saw_length = True
             continue  # chunk finish=length ditahan
         yield line
+    # v12: upstream selesai normal → catat kesehatan (+ dukungan tool bila ada).
+    _health_event(provider, model, ok=True, tool_call_success=has_tool_calls)
     # Upstream selesai; sambung bila aman & terpotong
     if saw_length and not has_tool_calls and _auto_continue_allowed(body):
         rounds = 0
@@ -1159,6 +1528,8 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
     if time.monotonic() >= deadline:
         return _deadline_response()
     targets = _unique_targets(targets)
+    # N-AI v12: urutkan kandidat — model yang terbukti hidup/tool-capable dulu.
+    targets = _reorder_targets(targets, body)
     # N-AI v5: request bergambar -> clamp output ke kapasitas VLM supaya
     # kandidat vision tetap lolos partisi limit (tidak tergeser ke model teks).
     if has_images:
@@ -1184,7 +1555,8 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
     used_models: set = set()
     n_attempt = 0
     saw_upstream_413 = False
-    tools_stripped = False  # N-AI v11: fallback degraded-function (chat tanpa tools)
+    last_client_error: Optional[dict] = None  # v12: 4xx terakhir bila semua kandidat gagal
+    degraded_seen = False  # v12: DEGRADED function-calling upstream terlihat
 
     for provider, model in targets:
         if time.monotonic() >= deadline:
@@ -1228,6 +1600,21 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
                 cooldown(key, 30.0)
                 used_keys.add(key.idx)
                 _release(key, False, quota_token=quota_token)
+                _health_event(provider, model, ok=False)
+                # N-AI v12: model HANG (timeout) — jangan bakar attempt kedua di
+                # model yang sama; langsung cooldown panjang + model berikutnya.
+                if "timeout" in str(extra or "").lower():
+                    model_attempts = MODEL_ATTEMPT_BUDGET
+                    MODEL_COOLDOWN[(provider, model)] = max(
+                        MODEL_COOLDOWN.get((provider, model), 0.0),
+                        time.time() + TIMEOUT_MODEL_COOLDOWN_S)
+                    REQUEST_METRICS["timeout_rotations"] += 1
+                    attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+                                         "error": _safe_text(extra), "action": "timeout_next_model"})
+                    _log("upstream_timeout_rotate", key=key.idx, provider=provider, model=model)
+                    if time.monotonic() >= deadline:
+                        return _deadline_response()
+                    break
                 attempts_log.append({"key": key.idx, "provider": provider, "model": model,
                                      "error": _safe_text(extra), "action": "transport_cooldown"})
                 _log("upstream_transport_error", key=key.idx, provider=provider, model=model)
@@ -1240,10 +1627,47 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
 
             if status == 200 and stream and extra is not None:
                 upstream_response = extra
-                cleaned = False
-                stream_ok = False
+                # N-AI v12: PROBE token bermakna pertama SEBELUM komit ke klien.
+                # Stream kosong (EMPTY200 versi SSE) atau macet di awal →
+                # respons TIDAK pernah dikirim ke klien; model dicooldown +
+                # rotasi ke kandidat berikutnya (anti 'stuck thinking').
+                session = _SSESession(upstream_response)
+                meaningful: Optional[bool]
+                preread: List[bytes] = []
+                if STREAM_PROBE:
+                    meaningful, preread = await _probe_stream_first(
+                        session, STREAM_PROBE_TIMEOUT_S, deadline)
+                else:
+                    meaningful, preread = True, []
+                if meaningful is not True:
+                    await upstream_response.aclose()
+                    _release(key, False, started, quota_token)
+                    _health_event(provider, model, ok=False)
+                    if meaningful is None:
+                        MODEL_COOLDOWN[(provider, model)] = max(
+                            MODEL_COOLDOWN.get((provider, model), 0.0),
+                            time.time() + MODEL_TRANSIENT_COOLDOWN_S)
+                        REQUEST_METRICS["stream_probe_rotations"] += 1
+                        attempts_log.append({"key": key.idx, "provider": provider,
+                                             "model": model, "status": 200,
+                                             "action": "stream_probe_timeout_next_model"})
+                        _log("stream_probe_timeout", provider=provider, model=model,
+                             probe_timeout_s=STREAM_PROBE_TIMEOUT_S)
+                    else:
+                        MODEL_COOLDOWN[(provider, model)] = max(
+                            MODEL_COOLDOWN.get((provider, model), 0.0),
+                            time.time() + EMPTY_MODEL_COOLDOWN_S)
+                        REQUEST_METRICS["empty_stream_rotations"] += 1
+                        attempts_log.append({"key": key.idx, "provider": provider,
+                                             "model": model, "status": 200,
+                                             "action": "stream_empty_next_model"})
+                        _log("stream_empty_response", provider=provider, model=model)
+                    break
                 MODEL_COOLDOWN.pop((provider, model), None)
                 REQUEST_METRICS["client_success"] += 1
+                _health_event(provider, model, ok=True)
+                cleaned = False
+                stream_ok = False
 
                 async def cleanup(k=key, response=upstream_response, begun=started, token=quota_token):
                     nonlocal cleaned
@@ -1256,7 +1680,8 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
                         _release(k, stream_ok, begun, token)
 
                 relay_gen = _sse_continue_relay(
-                    upstream_response, provider, model, body, deadline)
+                    upstream_response, provider, model, body, deadline,
+                    session=session, preread=preread)
                 stream_done = {"ok": False}
 
                 async def relay():
@@ -1267,9 +1692,13 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
                             remaining = deadline - time.monotonic()
                             if remaining <= 0:
                                 raise asyncio.TimeoutError
+                            # v12: jeda antar-chunk dibatasi (bukan sisa deadline
+                            # penuh) agar stream yang macet di tengah tidak
+                            # menggantung klien sampai 150 detik.
                             try:
                                 chunk = await asyncio.wait_for(
-                                    iterator.__anext__(), timeout=remaining)
+                                    iterator.__anext__(),
+                                    timeout=min(STREAM_CHUNK_TIMEOUT_S, remaining))
                             except StopAsyncIteration:
                                 break
                             yield chunk
@@ -1296,40 +1725,41 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
                         await cleanup()
 
                 _success = _success_headers(provider, key, model, estimate)
-                if tools_stripped:
-                    _success["X-Swarm-Tools-Stripped"] = "1"
                 return StreamingResponse(relay(), media_type="text/event-stream",
                                          background=BackgroundTask(cleanup),
                                          headers=_success)
 
             if status == 200 and payload is not None:
+                # N-AI v12: respons 200 TAPI kosong (tanpa content/tool_calls/
+                # reasoning) = model tidak berguna untuk request ini — dulu
+                # hanya request bergambar yang diperiksa; ini akar bug
+                # 'chat/tool-call diam'. Cooldown + rotasi kandidat berikutnya.
+                if _assistant_is_empty(payload):
+                    _release(key, False, started, quota_token)
+                    _health_event(provider, model, ok=False)
+                    MODEL_COOLDOWN[(provider, model)] = max(
+                        MODEL_COOLDOWN.get((provider, model), 0.0),
+                        time.time() + EMPTY_MODEL_COOLDOWN_S)
+                    REQUEST_METRICS["empty_response_rotations"] += 1
+                    attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+                                         "status": status, "action": "empty_response_next_model"})
+                    _log("empty_assistant_response", provider=provider, model=model,
+                         has_images=has_images)
+                    break
                 MODEL_COOLDOWN.pop((provider, model), None)
                 REQUEST_METRICS["client_success"] += 1
                 _release(key, True, started, quota_token)
+                _health_event(provider, model, ok=True,
+                              tool_call_success=_payload_has_tool_calls(payload))
                 _log("upstream_success", key=key.idx, provider=provider, model=model, stream=False)
-                # N-AI v5: respons kosong utk request bergambar = model tak bisa
-                # lihat gambar -> cooldown pendek + coba kandidat VLM berikutnya.
-                if has_images and _vision_answered_empty(payload):
-                    MODEL_COOLDOWN[(provider, model)] = time.time() + MODEL_TRANSIENT_COOLDOWN_S
-                    attempts_log.append({"key": key.idx, "provider": provider, "model": model,
-                                         "status": status, "action": "vision_empty_next_model"})
-                    _log("vision_empty_response", provider=provider, model=model)
-                    break
                 # N-AI v5: sambung respons yang terpotong (finish_reason=length).
                 payload = await _auto_continue_nonstream(
                     provider, model, body, payload, deadline)
                 if time.monotonic() >= deadline:
                     return _deadline_response()
                 # Terakhir: reasoning-only (content kosong) -> promosikan reasoning.
-                if has_images:
-                    _promote_reasoning(payload)
+                _promote_reasoning(payload)
                 _success = _success_headers(provider, key, model, estimate)
-                if tools_stripped:
-                    _success["X-Swarm-Tools-Stripped"] = "1"
-                    payload = dict(payload or {})
-                    payload.setdefault("swarm_note", (
-                        "function-calling upstream DEGRADED; request diulang tanpa "
-                        "definisi tools agar chat tetap jalan"))
                 return JSONResponse(status_code=200, content=payload,
                                     headers=_success)
 
@@ -1356,6 +1786,7 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
                 cooldown(key, observed_delay if observed_delay is not None else 15.0)
                 used_keys.add(key.idx)
                 _release(key, False, quota_token=quota_token)
+                _health_event(provider, model, ok=False)
                 attempts_log.append({"key": key.idx, "provider": provider, "model": model,
                                      "status": status, "action": "server_error_cooldown"})
                 if model_attempts >= MODEL_ATTEMPT_BUDGET:
@@ -1375,12 +1806,14 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
             _release(key, False, quota_token=quota_token)
             safe_payload = _safe_json(payload)
             message = _upstream_error_text(safe_payload)
-            # N-AI v11: 'DEGRADED function cannot be invoked' -> jangan lempar 400
-            # ke klien. Rotasi key + cooldown model, dan bila request membawa
-            # definisi tool, coba SEKALI lagi tanpa tools (graceful degradation)
-            # supaya obrolan pengguna tetap berjalan.
+            # N-AI v12: 'DEGRADED function cannot be invoked' = registry
+            # function-calling sisi PENYEDIA rusak untuk kombinasi model ini
+            # (bukan salah payload klien) → cooldown model + rotasi; tools
+            # TETAP utuh. Strip-tools hanya sebagai pass terakhir (bawah).
             if _degraded_function_error(message):
                 REQUEST_METRICS["degraded_function"] += 1
+                degraded_seen = True
+                _health_event(provider, model, ok=False)
                 MODEL_COOLDOWN[(provider, model)] = max(
                     MODEL_COOLDOWN.get((provider, model), 0.0),
                     time.time() + MODEL_TRANSIENT_COOLDOWN_S)
@@ -1390,24 +1823,41 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
                                      "action": "degraded_function_rotate"})
                 _log("degraded_function_detected", provider=provider,
                      model=model, key=key.idx)
-                if _body_has_tools(body) and not tools_stripped:
-                    tools_stripped = True
-                    REQUEST_METRICS["tools_stripped_fallback"] += 1
-                    body = _strip_tool_definitions(body)
-                    _log("degraded_function_tools_stripped", provider=provider,
-                         model=model)
-                    continue
-                continue
+                # v12: rotasi ke kandidat berikutnya dengan tools TETAP utuh;
+                # strip-tools hanya dilakukan sebagai pass TERAKHIR (lihat
+                # bawah) bila semua kandidat gagal karena DEGRADED.
+                break
             bad_model = await _bad_model_note(provider, model, message, status=status)
-            attempts_log.append({"key": key.idx, "provider": provider, "model": model,
-                                 "status": status, "action": "next_model" if bad_model or status == 413 else "return"})
-            if bad_model or status == 413:
-                if status == 413:
-                    saw_upstream_413 = True
-                    skipped.append({"provider": provider, "model": model,
-                                    **_target_limits(provider, model),
-                                    "reason": "upstream_413",
-                                    "upstream_message": message[:300]})
+            if bad_model:
+                _health_event(provider, model, ok=False)
+                attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+                                     "status": status, "action": "invalid_model_next"})
+                break
+            if status == 413:
+                saw_upstream_413 = True
+                skipped.append({"provider": provider, "model": model,
+                                **_target_limits(provider, model),
+                                "reason": "upstream_413",
+                                "upstream_message": message[:300]})
+                attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+                                     "status": status, "action": "too_large_next_model"})
+                break
+            # N-AI v12: 4xx lain (400/422/...) JANGAN langsung dimatikan — model
+            # upstream sering menolak spesifik (param/registry) sementara model
+            # lain menerima request yang sama. Rotasi ke kandidat berikutnya;
+            # error asli disimpan dan hanya dikembalikan bila SEMUA gagal.
+            if 400 <= status < 500:
+                _health_event(provider, model, ok=False)
+                MODEL_COOLDOWN[(provider, model)] = max(
+                    MODEL_COOLDOWN.get((provider, model), 0.0),
+                    time.time() + MODEL_TRANSIENT_COOLDOWN_S)
+                REQUEST_METRICS["client_error_rotations"] += 1
+                last_client_error = {"status": status, "payload": safe_payload,
+                                     "provider": provider, "model": model}
+                attempts_log.append({"key": key.idx, "provider": provider, "model": model,
+                                     "status": status, "action": "client_error_next_model"})
+                _log("upstream_client_error_rotate", provider=provider, model=model,
+                     status=status)
                 break
             headers = {"X-Swarm-Provider": provider, "X-Swarm-Model": model}
             if observed_delay is not None:
@@ -1421,6 +1871,35 @@ async def chat_completions(request: Request, prepared_body: Optional[dict] = Non
     reason = "attempt_limit" if n_attempt >= MAX_ATTEMPTS else "all_keys_busy_or_cooldown"
     if saw_upstream_413:
         return _too_large(asked, skipped, estimate)
+    # N-AI v12: SEMUA kandidat gagal & minimal satu DEGRADED function-calling
+    # → pass terakhir: ulang sekali TANPA definisi tools supaya obrolan tetap
+    # berjalan (graceful degradation; header X-Swarm-Tools-Stripped ditandai).
+    if (degraded_seen and not quota_retried and _body_has_tools(body)
+            and time.monotonic() < deadline):
+        REQUEST_METRICS["tools_stripped_fallback"] += 1
+        _log("degraded_function_tools_stripped", retry_pass=True,
+             models=[t[1] for t in targets][:6])
+        for target in targets:
+            MODEL_COOLDOWN.pop(target, None)
+        stripped = _strip_tool_definitions(body)
+        response = await chat_completions(request, prepared_body=stripped,
+                                          quota_retried=True, deadline=deadline)
+        try:
+            response.headers["X-Swarm-Tools-Stripped"] = "1"
+        except Exception:
+            pass
+        return response
+    # v12: semua kandidat gagal dan yang terakhir adalah error 4xx upstream —
+    # kembalikan error ASLI tersebut (bukan 503 generik) agar klien bisa
+    # menampilkan penyebab sesungguhnya.
+    if last_client_error is not None:
+        err_payload = last_client_error.get("payload") or {
+            "error": {"message": (f"upstream {last_client_error['provider']} menolak "
+                                  f"request ({last_client_error['model']})"),
+                      "code": last_client_error["status"]}}
+        return JSONResponse(status_code=last_client_error["status"], content=err_payload,
+                            headers={"X-Swarm-Provider": last_client_error["provider"],
+                                     "X-Swarm-Model": last_client_error["model"]})
     if quota_denials:
         retry_after = max(0.001, min(delay for delay, _source in quota_denials))
         remaining = deadline - time.monotonic()
@@ -1463,6 +1942,12 @@ async def models_ep():
                       "provider": "router", "context_length": 524288,
                       "context_window": 524288,
                       "description": "Alias gabungan: gambar->VLM, >256k->heavy, lainnya main"})
+    # v12: keluarga alias N_ai_<role> ikut tampil (semuanya fungsional kini).
+    for role_name in ("fast", "heavy", "code", "visual", "reason", "main"):
+        merged.append({"id": f"N_ai_{role_name}", "object": "model", "owned_by": "router",
+                       "provider": "router", "context_length": 524288,
+                       "context_window": 524288,
+                       "description": f"Alias N-AI role '{role_name}' + health-aware routing"})
     return {"object": "list", "data": merged}
 
 
@@ -1501,6 +1986,7 @@ async def status():
             "quota": {"enabled": QUOTA_ENABLED, **QUOTA.snapshot(),
                       "planning": QUOTA.capacity(amplification)},
             "model_cooldowns": sum(1 for until in MODEL_COOLDOWN.values() if until > now),
+            "model_health": _health_snapshot(),
             "now": time.time()}
 
 
@@ -1537,14 +2023,33 @@ async def admin_refresh():
             "fallback_active": {p: not CATALOG_ALIVE[p] and bool(CATALOG[p]) for p in PROVIDERS}}
 
 
+@app.post("/admin/health")
+async def admin_health(request: Request):
+    """v12: lihat / reset model health (skor ok/fail + tools_ok)."""
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    if body.get("reset"):
+        MODEL_HEALTH.clear()
+        _health_save(force=True)
+        return {"ok": True, "msg": "model health direset; urutan kandidat kembali ke role-fit"}
+    return {"ok": True, "health_enabled": HEALTH_ENABLED,
+            "stream_probe": STREAM_PROBE,
+            "model_health": _health_snapshot(limit=200)}
+
+
 @app.on_event("startup")
 async def _boot():
     if not KEYS:
         _log("upstream_keys_missing")
     if not ROUTER_KEY:
         _log("router_auth_not_configured")
-    _log("router_start", version="v5-nai", keys=len(KEYS), port=PORT, cap=KEY_CAP,
-         n_ai_aliases=sorted(N_AI_ALIASES), auto_continue=AUTO_CONTINUE)
+    _health_load()
+    _log("router_start", version="v12-nai-toolcall-safe", keys=len(KEYS), port=PORT, cap=KEY_CAP,
+         n_ai_aliases=sorted(N_AI_ALIASES), auto_continue=AUTO_CONTINUE,
+         stream_probe=STREAM_PROBE, health_enabled=HEALTH_ENABLED,
+         tool_pins=sorted(TOOL_PIN_MODELS), excluded=len(EXCLUDE_MODELS))
     result = await refresh_all()
     _log("catalog_loaded", nv=len(CATALOG["nvidia"]), or_=len(CATALOG["openrouter"]),
          providers=result)
@@ -1562,6 +2067,7 @@ async def _shutdown():
         except asyncio.CancelledError:
             pass
         REFRESH_TASK = None
+    _health_save(force=True)
     if _client is not None and not _client.is_closed:
         await _client.aclose()
 
