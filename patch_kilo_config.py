@@ -198,13 +198,21 @@ AGENTS = [
 # attachment=true: main agent boleh menerima gambar (router otomatis ke VLM).
 # output 16384: router mem-partisi kandidat sesuai limit tiap model &
 # auto-continue menyambung bila masih terpotong.
+# ---- N-AI v12: N_ai_fast kembali FUNKSIONAL (router v12 mengenali keluarga
+# alias N_ai_<role>) — jadi pilihan cepat di picker; pin tool = laguna.
 N_AI_MODEL = {
     "N_ai": {
-        "name": "N-AI (gabungan: chat + vision + 3D + image-gen — routing otomatis)",
+        "name": "N-AI (gabungan: chat + vision + 3D + image-gen — routing otomatis + health-aware v12)",
         "tool_call": True,
         "attachment": True,
         "limit": {"context": 524288, "output": 16384},
-    }
+    },
+    "N_ai_fast": {
+        "name": "N-AI FAST (role fast + health-aware; pin poolside/laguna-xs-2.1)",
+        "tool_call": True,
+        "attachment": False,
+        "limit": {"context": 131072, "output": 8192},
+    },
 }
 
 LEGACY_ALIASES = {
@@ -432,7 +440,7 @@ def main():
     args = ap.parse_args()
 
     cfg_path = os.path.abspath(os.path.expanduser(args.config))
-    swarm_dir = os.path.abspath(args.swarm_dir)
+    swarm_dir = os.path.abspath(os.path.expanduser(args.swarm_dir))
     venv = os.path.abspath(os.path.expanduser(args.venv_python))
 
     raw = ""
